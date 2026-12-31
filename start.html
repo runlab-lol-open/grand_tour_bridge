@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>開始騎｜GrandTourBridge</title><meta name="description" content="準備、相容性、安裝、第一次進遊戲、第一次騎乘、AI 難度、自動轉向"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/tdf.css"></head><body class="page-start"><a class="skip" href="#content">跳到內容</a><header class="race-bar"><div class="race-bar__inner"><a class="brand" href="index.html" aria-label="GrandTourBridge 首頁"><span class="brand__mark" aria-hidden="true"></span><span class="brand__text">GRANDTOUR<b>BRIDGE</b></span></a><button type="button" class="nav-toggle__btn" id="nav-toggle" aria-label="網站選單" aria-expanded="false" aria-controls="race-nav"><span></span><span></span><span></span></button><nav class="race-nav" id="race-nav" aria-label="網站導覽"><a href="index.html">首頁</a><a href="start.html" aria-current="page"><span class="race-nav__no">01</span>開始騎</a><a href="routes.html"><span class="race-nav__no">02</span>路線</a><a href="outputs.html"><span class="race-nav__no">03</span>騎乘紀錄</a><a href="physics.html"><span class="race-nav__no">04</span>物理</a><a href="help.html"><span class="race-nav__no">05</span>疑難排解</a><a href="open-source.html"><span class="race-nav__no">06</span>開源與測試</a><a href="report.html"><span class="race-nav__no">07</span>回報問題</a><a href="legal.html"><span class="race-nav__no">08</span>聲明</a><a class="race-nav__lang" href="en/start.html" lang="en" hreflang="en">English</a></nav></div><div class="race-bar__stripe" aria-hidden="true"></div></header><main id="content"><section class="stage-head stage-head--yellow"><div class="stage-head__inner"><div class="stage-head__no"><small>STAGE</small>01</div><div><p class="stage-head__kicker">開始騎</p><h1>從安裝到第一次衝線</h1><p class="stage-head__sub">準備、相容性、安裝、第一次進遊戲、第一次騎乘、AI 難度、自動轉向</p></div></div><div class="stage-head__real"><figure class="hero-stage hero-stage--head" aria-label="Stage 1 剖面：Lille Métropole › Lille Métropole"><div class="hero-stage__plot"><svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,121.7 L5.0,121.4 L10.0,121.6 L15.0,122.3 L20.0,123.9 L25.0,124.6 L30.0,123.9 L35.0,122.8 L40.0,121.7 L45.0,123.0 L50.0,123.7 L55.0,124.4 L60.0,124.4 L65.0,124.4 L70.0,124.0 L75.0,123.3 L80.0,123.0 L85.0,123.5 L90.0,123.2 L95.0,123.0 L100.0,123.2 L105.0,123.7 L110.0,124.4 L115.0,124.2 L120.0,124.0 L125.0,124.0 L130.0,124.2 L135.0,123.3 L140.0,123.5 L145.0,123.2 L150.0,123.7 L155.0,123.0 L160.0,122.4 L165.0,123.2 L170.0,123.5 L175.0,124.0 L180.0,123.9 L185.0,122.3 L190.0,122.8 L195.0,122.3 L200.0,121.9 L205.0,122.3 L210.0,121.7 L215.0,120.3 L220.0,119.2 L225.0,119.4 L230.0,118.4 L235.0,118.0 L240.0,118.5 L245.0,116.8 L250.0,116.2 L255.0,115.0 L260.0,114.4 L265.0,111.6 L270.0,104.0 L275.0,99.3 L280.0,103.8 L285.0,108.8 L290.0,111.6 L295.0,114.4 L300.0,115.0 L305.0,115.3 L310.0,115.5 L315.0,113.0 L320.0,108.0 L325.0,104.5 L330.0,106.3 L335.0,106.4 L340.0,111.4 L345.0,114.6 L350.0,115.0 L355.0,116.4 L360.0,115.3 L365.0,116.8 L370.0,117.3 L375.0,119.1 L380.0,121.0 L385.0,123.2 L390.0,123.3 L395.0,123.0 L400.0,123.7 L405.0,123.3 L410.0,123.7 L415.0,124.2 L420.0,123.7 L425.0,122.8 L430.0,123.9 L435.0,125.1 L440.0,125.5 L445.0,125.5 L450.0,125.5 L455.0,125.5 L460.0,125.6 L465.0,125.8 L470.0,125.6 L475.0,125.6 L480.0,125.8 L485.0,126.0 L490.0,126.0 L495.0,125.5 L500.0,126.0 L505.0,126.0 L510.0,125.8 L515.0,126.0 L520.0,125.8 L525.0,125.6 L530.0,125.6 L535.0,125.8 L540.0,125.6 L545.0,126.0 L550.0,125.1 L555.0,125.3 L560.0,124.2 L565.0,125.3 L570.0,125.5 L575.0,125.1 L580.0,124.9 L585.0,125.8 L590.0,125.5 L595.0,125.8 L600.0,125.6 L605.0,124.2 L610.0,123.7 L615.0,124.0 L620.0,122.4 L625.0,123.2 L630.0,123.7 L635.0,123.5 L640.0,121.6 L645.0,120.7 L650.0,121.9 L655.0,122.4 L660.0,121.6 L665.0,118.7 L670.0,116.9 L675.0,114.8 L680.0,111.6 L685.0,106.1 L690.0,103.2 L695.0,99.7 L700.0,106.4 L705.0,113.4 L710.0,118.9 L715.0,117.3 L720.0,117.5 L725.0,118.2 L730.0,120.8 L735.0,116.2 L740.0,112.0 L745.0,111.2 L750.0,108.8 L755.0,110.5 L760.0,117.1 L765.0,119.8 L770.0,118.7 L775.0,120.1 L780.0,119.8 L785.0,121.4 L790.0,121.6 L795.0,121.2 L800.0,121.6 L805.0,120.3 L810.0,121.4 L815.0,120.1 L820.0,117.3 L825.0,117.1 L830.0,116.0 L835.0,109.6 L840.0,106.1 L845.0,113.6 L850.0,117.1 L855.0,119.1 L860.0,120.1 L865.0,120.3 L870.0,118.0 L875.0,116.2 L880.0,114.8 L885.0,115.7 L890.0,116.2 L895.0,119.2 L900.0,117.6 L905.0,114.4 L910.0,104.3 L915.0,100.8 L920.0,107.0 L925.0,112.7 L930.0,115.9 L935.0,117.3 L940.0,119.1 L945.0,118.7 L950.0,118.9 L955.0,121.6 L960.0,122.6 L965.0,122.8 L970.0,123.0 L975.0,123.2 L980.0,123.0 L985.0,123.2 L990.0,122.8 L995.0,123.0 L1000.0,123.0 L1005.0,122.4 L1010.0,123.0 L1015.0,123.2 L1020.0,123.2 L1025.0,123.0 L1030.0,122.8 L1035.0,122.4 L1040.0,122.8 L1045.0,122.6 L1050.0,123.0 L1055.0,123.0 L1060.0,123.2 L1065.0,123.0 L1070.0,123.0 L1075.0,123.2 L1080.0,123.2 L1085.0,123.3 L1090.0,123.3 L1095.0,123.2 L1100.0,122.8 L1105.0,123.0 L1110.0,122.8 L1115.0,122.8 L1120.0,122.6 L1125.0,121.2 L1130.0,121.6 L1135.0,120.7 L1140.0,120.3 L1145.0,120.0 L1150.0,121.0 L1155.0,121.4 L1160.0,120.5 L1165.0,120.7 L1170.0,121.4 L1175.0,122.1 L1180.0,121.9 L1185.0,122.4 L1190.0,122.3 L1195.0,121.7 L1200.0,121.2 L1200,150 L0,150 Z" class="area"></path><path d="M0.0,121.7 L5.0,121.4 L10.0,121.6 L15.0,122.3 L20.0,123.9 L25.0,124.6 L30.0,123.9 L35.0,122.8 L40.0,121.7 L45.0,123.0 L50.0,123.7 L55.0,124.4 L60.0,124.4 L65.0,124.4 L70.0,124.0 L75.0,123.3 L80.0,123.0 L85.0,123.5 L90.0,123.2 L95.0,123.0 L100.0,123.2 L105.0,123.7 L110.0,124.4 L115.0,124.2 L120.0,124.0 L125.0,124.0 L130.0,124.2 L135.0,123.3 L140.0,123.5 L145.0,123.2 L150.0,123.7 L155.0,123.0 L160.0,122.4 L165.0,123.2 L170.0,123.5 L175.0,124.0 L180.0,123.9 L185.0,122.3 L190.0,122.8 L195.0,122.3 L200.0,121.9 L205.0,122.3 L210.0,121.7 L215.0,120.3 L220.0,119.2 L225.0,119.4 L230.0,118.4 L235.0,118.0 L240.0,118.5 L245.0,116.8 L250.0,116.2 L255.0,115.0 L260.0,114.4 L265.0,111.6 L270.0,104.0 L275.0,99.3 L280.0,103.8 L285.0,108.8 L290.0,111.6 L295.0,114.4 L300.0,115.0 L305.0,115.3 L310.0,115.5 L315.0,113.0 L320.0,108.0 L325.0,104.5 L330.0,106.3 L335.0,106.4 L340.0,111.4 L345.0,114.6 L350.0,115.0 L355.0,116.4 L360.0,115.3 L365.0,116.8 L370.0,117.3 L375.0,119.1 L380.0,121.0 L385.0,123.2 L390.0,123.3 L395.0,123.0 L400.0,123.7 L405.0,123.3 L410.0,123.7 L415.0,124.2 L420.0,123.7 L425.0,122.8 L430.0,123.9 L435.0,125.1 L440.0,125.5 L445.0,125.5 L450.0,125.5 L455.0,125.5 L460.0,125.6 L465.0,125.8 L470.0,125.6 L475.0,125.6 L480.0,125.8 L485.0,126.0 L490.0,126.0 L495.0,125.5 L500.0,126.0 L505.0,126.0 L510.0,125.8 L515.0,126.0 L520.0,125.8 L525.0,125.6 L530.0,125.6 L535.0,125.8 L540.0,125.6 L545.0,126.0 L550.0,125.1 L555.0,125.3 L560.0,124.2 L565.0,125.3 L570.0,125.5 L575.0,125.1 L580.0,124.9 L585.0,125.8 L590.0,125.5 L595.0,125.8 L600.0,125.6 L605.0,124.2 L610.0,123.7 L615.0,124.0 L620.0,122.4 L625.0,123.2 L630.0,123.7 L635.0,123.5 L640.0,121.6 L645.0,120.7 L650.0,121.9 L655.0,122.4 L660.0,121.6 L665.0,118.7 L670.0,116.9 L675.0,114.8 L680.0,111.6 L685.0,106.1 L690.0,103.2 L695.0,99.7 L700.0,106.4 L705.0,113.4 L710.0,118.9 L715.0,117.3 L720.0,117.5 L725.0,118.2 L730.0,120.8 L735.0,116.2 L740.0,112.0 L745.0,111.2 L750.0,108.8 L755.0,110.5 L760.0,117.1 L765.0,119.8 L770.0,118.7 L775.0,120.1 L780.0,119.8 L785.0,121.4 L790.0,121.6 L795.0,121.2 L800.0,121.6 L805.0,120.3 L810.0,121.4 L815.0,120.1 L820.0,117.3 L825.0,117.1 L830.0,116.0 L835.0,109.6 L840.0,106.1 L845.0,113.6 L850.0,117.1 L855.0,119.1 L860.0,120.1 L865.0,120.3 L870.0,118.0 L875.0,116.2 L880.0,114.8 L885.0,115.7 L890.0,116.2 L895.0,119.2 L900.0,117.6 L905.0,114.4 L910.0,104.3 L915.0,100.8 L920.0,107.0 L925.0,112.7 L930.0,115.9 L935.0,117.3 L940.0,119.1 L945.0,118.7 L950.0,118.9 L955.0,121.6 L960.0,122.6 L965.0,122.8 L970.0,123.0 L975.0,123.2 L980.0,123.0 L985.0,123.2 L990.0,122.8 L995.0,123.0 L1000.0,123.0 L1005.0,122.4 L1010.0,123.0 L1015.0,123.2 L1020.0,123.2 L1025.0,123.0 L1030.0,122.8 L1035.0,122.4 L1040.0,122.8 L1045.0,122.6 L1050.0,123.0 L1055.0,123.0 L1060.0,123.2 L1065.0,123.0 L1070.0,123.0 L1075.0,123.2 L1080.0,123.2 L1085.0,123.3 L1090.0,123.3 L1095.0,123.2 L1100.0,122.8 L1105.0,123.0 L1110.0,122.8 L1115.0,122.8 L1120.0,122.6 L1125.0,121.2 L1130.0,121.6 L1135.0,120.7 L1140.0,120.3 L1145.0,120.0 L1150.0,121.0 L1155.0,121.4 L1160.0,120.5 L1165.0,120.7 L1170.0,121.4 L1175.0,122.1 L1180.0,121.9 L1185.0,122.4 L1190.0,122.3 L1195.0,121.7 L1200.0,121.2" class="line"></path></svg><span class="hero-stage__mark hero-stage__mark--start" style="left:0%;top:81.15555555555557%"><i></i><em>Lille</em></span><span class="hero-stage__mark hero-stage__mark--finish" style="left:100%;top:80.80000000000001%"><i></i><em>Lille</em></span></div></figure></div></section><nav class="roadbook" aria-label="本頁章節"><span class="roadbook__label">本站途經</span><ol><li><a href="#requirements"><span>KM 00</span>我需要準備什麼？</a></li><li><a href="#compatibility"><span>KM 10</span>我的訓練台連得上嗎？</a></li><li><a href="#first-launch"><span>KM 20</span>安裝之前：先確認遊戲可以玩</a></li><li><a href="#install"><span>KM 30</span>要怎麼安裝？裝在哪裡？</a></li><li><a href="#first-ride"><span>KM 40</span>第一次騎要怎麼開始？</a></li><li><a href="#ai-difficulty"><span>KM 50</span>跟不上集團怎麼辦？</a></li><li><a href="#riding"><span>KM 60</span>騎乘中畫面上有什麼？</a></li></ol></nav><nav class="quick" aria-label="快速入口"><a href="#first-launch"><small>KM 20</small><b>還沒開過遊戲</b><span>安裝 Bridge 之前先做這一步</span></a><a href="#first-ride"><small>KM 40</small><b>遊戲和 Bridge 都準備好了</b><span>直接從配對開始騎</span></a></nav><div class="chapters"><article class="chapter" id="requirements"><header class="chapter__head"><span class="chapter__km">KM 00</span><h2>我需要準備什麼？</h2><p class="chapter__lede">一台 Windows 電腦、Steam 上的《環法自行車賽 2025》，加上一台藍牙或 ANT+ 智慧訓練台（或藍牙功率計），就能開始。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>Windows 10（1803 以上）或 11（64 位元），以及已經在 Steam 安裝好的遊戲。</li><li>藍牙 <strong>FE-C</strong>、<strong>FTMS</strong> 或 <strong>ANT+ FE-C</strong> 智慧訓練台最好；只有功率計也能騎，但沒有 sim road。</li><li>ANT+ 訓練台要另外準備 USB ANT+ 接收器。</li></ol></aside><div class="prose"><ul>
+<li><strong>Windows 10（1803 以上）或 11，64 位元。</strong> 需要的 Microsoft 執行檔已包含在安裝檔裡，不用另外安裝。</li>
+<li><strong>Steam 上的《環法自行車賽 2025》</strong>，需另購並安裝好。從沒開過也沒關係，安裝 Bridge 之前，請先<a href="start.html#first-launch">自己開一次遊戲</a>。Bridge 只支援驗證過的遊戲版本，見<a href="index.html#version">版本對照</a>。</li>
+<li><strong>藍牙</strong>：電腦內建或 USB 藍牙接收器（用藍牙連接裝置時需要）。</li>
+<li><strong>訓練台或功率計</strong>：
+<ul>
+<li>使用 <strong>FE-C over Bluetooth</strong> 或 <strong>FTMS</strong> 的藍牙智慧訓練台；</li>
+<li>使用 <strong>ANT+ FE-C</strong> 的智慧訓練台，經由 USB ANT+ 接收器連線。接收器的 Windows 驅動程式要自己安裝，Bridge 的安裝檔不含；</li>
+<li>藍牙<strong>功率計</strong>（Cycling Power Service）：遊戲會使用你的瓦數，但 sim road 需要一台同時送出功率、又能接收阻力指令的智慧訓練台；</li>
+<li>選用：藍牙<strong>心率帶</strong>和<strong>踏頻感測器</strong>。</li>
+</ul>
+</li>
+<li>我們用 <strong>ThinkRider X703</strong> 實機測試，藍牙和 ANT+ 都測過。各種連線方式的測試結果，見<a href="start.html#compatibility">我的訓練台連得上嗎？</a>。</li>
+<li><strong>只在第一次進遊戲時需要</strong>：手把。用實體手把，或你自己設定好的虛擬手把都可以。完成後，平常開啟自動轉向騎乘，通常不用操作手把。</li>
+</ul>
+<p>只有功率計的話，遊戲會使用你的瓦數，但沒有 <a href="physics.html#sim-road">sim road</a>，原因是功率計不能接收阻力指令。準備好了，下一步是<a href="start.html#first-launch">先確認遊戲可以玩</a>，再安裝 Bridge。</p>
+</div></article><article class="chapter" id="compatibility"><header class="chapter__head"><span class="chapter__km">KM 10</span><h2>我的訓練台連得上嗎？</h2><p class="chapter__lede">Bridge 照 FE-C、FTMS 和 ANT+ 的標準協定連接訓練台。這裡列出每一種連線方式的測試結果。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li><strong>FE-C over Bluetooth</strong> 和 <strong>ANT+</strong>（USB 接收器）都在 ThinkRider X703 實機上測試過。</li><li><strong>FTMS</strong>：用虛擬騎手完整騎過多個賽段。</li><li>這是一個純粹出於喜愛 TDF 系列的玩家獨立專案。我們目前能證明的，是在 X703 上可以順利運行。其他型號連不上請告訴我們，這正是我們最需要的回報。</li></ol></aside><section class="picker" aria-labelledby="picker-title"><h3 id="picker-title">我的設備能怎麼騎？</h3><p class="picker__note">選你的設備和目前的進度。這只是說明，不會掃描你的裝置。</p><div class="picker__q" hidden><fieldset><legend>你有什麼設備？</legend><label><input type="radio" name="device" value="ble" checked><span>藍牙智慧訓練台</span></label><label><input type="radio" name="device" value="ant"><span>ANT+ FE-C 訓練台</span></label><label><input type="radio" name="device" value="pm"><span>藍牙功率計</span></label><label><input type="radio" name="device" value="none"><span>只有踏頻或心率</span></label><label><input type="radio" name="device" value="unsure"><span>不清楚型號規格</span></label></fieldset><fieldset><legend>遊戲可以正常開始比賽了嗎？</legend><label><input type="radio" name="setup" value="todo" checked><span>還沒</span></label><label><input type="radio" name="setup" value="done"><span>已經可以</span></label></fieldset></div><div class="picker__a" aria-live="polite"><div data-device="ble"><h4>藍牙智慧訓練台</h4><p class="picker__tags"><span class="tag tag--yes">有瓦數</span><span class="tag tag--yes">有自動阻力</span></p><p>在訓練台的規格或說明書找 FE-C over Bluetooth 或 FTMS。同一台要能送出功率，也能接收阻力指令。</p><p>配對頁選它當 POWER SOURCE，RESISTANCE 會自動使用同一台，顯示 ON 就完成了。</p></div><div data-device="ant"><h4>ANT+ FE-C 訓練台</h4><p class="picker__tags"><span class="tag tag--yes">有瓦數</span><span class="tag tag--yes">有自動阻力</span><span class="tag tag--extra">另需配件</span></p><p>另外準備 USB ANT+ 接收器，並安裝它的 Windows 驅動程式。Bridge 的安裝檔不含這個驅動。</p><p>接收器插好之後，在配對頁搜尋。沒看到你的訓練台，按 REFRESH / RESCAN。</p></div><div data-device="pm"><h4>藍牙功率計</h4><p class="picker__tags"><span class="tag tag--yes">有瓦數</span><span class="tag tag--no">沒有自動阻力</span></p><p>支援 Cycling Power Service 的藍牙功率計就能提供瓦數。</p><p>配對頁選它當 POWER SOURCE。車手會照你的瓦數前進，但爬坡時踩起來不會變重。</p></div><div data-device="none"><h4>只有踏頻或心率</h4><p class="picker__tags"><span class="tag tag--no">還缺功率來源</span></p><p>踏頻和心率可以顯示在 HUD、寫進 FIT，但推動車手的是瓦數。</p><p>還需要一台智慧訓練台，或一個藍牙功率計。</p></div><div data-device="unsure"><h4>不清楚型號規格</h4><p class="picker__tags"><span class="tag tag--no">先查規格</span></p><p>在產品頁或說明書找這幾個字：FE-C、FTMS、ANT+、Cycling Power。</p><p>找不到就直接在配對頁搜尋看看。連不上時，把型號、韌體版本和連線方式寫進回報，我們才知道該支援什麼。</p></div><div data-setup="todo"><h4>遊戲準備：還沒</h4><p>先看 KM 20：先不要安裝或開啟 Bridge，自己從 Steam 進一次遊戲，關掉手把提醒，同意授權條款，確認可以開始比賽後退出。接著到 KM 30 安裝 Bridge。</p><p><a href="start.html#first-launch">到 KM 20 →</a></p></div><div data-setup="done"><h4>遊戲準備：已經可以</h4><p>直接從 KM 40 開始配對。開啟自動轉向後，平常騎乘不用操作手把。</p><p><a href="start.html#first-ride">到 KM 40 →</a></p></div></div><script>
+    (() => {
+      const root = document.querySelector('.picker');
+      const show = () => ['device', 'setup'].forEach((k) => {
+        const v = root.querySelector(`input[name=${k}]:checked`).value;
+        root.querySelectorAll(`[data-${k}]`).forEach((n) => { n.hidden = n.dataset[k] !== v; });
+      });
+      root.querySelector('.picker__q').hidden = false;
+      root.addEventListener('change', show); show();
+    })();
+  </script></section><div class="prose"><p>我們照標準協定寫出自己的實作，也對照了開源專案（例如 GoldenCheetah）的連線方式，再用實機和自己做的虛擬騎手測試各種情況。每個廠牌、每個韌體版本的細節可能不同。</p>
+<table>
+<thead>
+<tr>
+<th>裝置</th>
+<th>連線方式</th>
+<th>功率</th>
+<th>自動阻力</th>
+<th>怎麼驗證的</th>
+<th>要知道的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ThinkRider X703</strong></td>
+<td>FE-C over Bluetooth</td>
+<td>有</td>
+<td>有</td>
+<td>真實訓練台，加上虛擬騎手</td>
+<td>訓練台同時提供 FE-C 和 FTMS 時，會先用 FE-C</td>
+</tr>
+<tr>
+<td><strong>ThinkRider X703</strong></td>
+<td>ANT+ FE-C</td>
+<td>有</td>
+<td>有</td>
+<td>真實訓練台</td>
+<td>需要 USB ANT+ 接收器和它的驅動程式；看不出風和跟車改變了阻力</td>
+</tr>
+<tr>
+<td><strong>FTMS 訓練台</strong></td>
+<td>FTMS（Fitness Machine Service）</td>
+<td>有</td>
+<td>有</td>
+<td>虛擬騎手完整騎過多個賽段</td>
+<td>不同廠牌的實作可能不同</td>
+</tr>
+<tr>
+<td><strong>藍牙功率計</strong></td>
+<td>Cycling Power Service</td>
+<td>有</td>
+<td>沒有</td>
+<td>照標準協定支援</td>
+<td>功率計不能接收阻力指令，所以沒有 sim road</td>
+</tr>
+</tbody>
+</table>
+<p>前三列是我們測過的組合。同樣用這些協定的其他型號可以直接試試看，手感可能不同。</p>
+<p>附近有兩台 ANT+ 訓練台時，清單一次只列出一台，按 <strong>REFRESH / RESCAN</strong> 可以再找一次。</p>
+<h4 id="如果連不上">如果連不上</h4>
+<ol>
+<li>先照<a href="help.html#connection">連不上訓練台或遊戲怎麼辦？</a>的步驟試一次。</li>
+<li>還是不行，請<a href="report.html">回報問題</a>，並寫上訓練台的廠牌、型號和韌體版本。報告只存在你的電腦，由你決定要不要分享。</li>
+</ol>
+<p>你的回報，就是我們能支援更多訓練台的方法。</p>
+</div></article><article class="chapter" id="first-launch"><header class="chapter__head"><span class="chapter__km">KM 20</span><h2>安裝之前：先確認遊戲可以玩</h2><p class="chapter__lede">Bridge 裝好後會自動開啟，所以請先把遊戲準備好：自己從 Steam 進入《環法自行車賽 2025》，確認真的可以開始比賽，退出遊戲，再安裝 Bridge。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li><strong>先遊戲，後 Bridge。</strong>確認遊戲運作無誤、可以開始比賽之後，才安裝 Bridge。</li><li>Steam 跳出「拿起您的控制器！」時，把<strong>「未來不要為遊戲顯示此內容」打開</strong>，再按「確定」。</li><li>教學模式要進行還是略過，由你自己決定。</li></ol></aside><div class="prose"><p><strong>遊戲早就玩過，也可以正常開始比賽？</strong> 先確認 Steam 的手把提醒已經關掉（下面第 2 步），再到 <a href="start.html#install">KM 30 安裝</a>。</p>
+<h4 id="第一次使用請照這個順序">第一次使用，請照這個順序</h4>
+<p><strong>先把遊戲準備好</strong></p>
+<ol>
+<li>
+<p>在 Steam 購買並安裝《環法自行車賽 2025》。</p>
+</li>
+<li>
+<p>自己從 Steam 開啟遊戲。跳出「拿起您的控制器！」時，把 <strong>「未來不要為遊戲顯示此內容」</strong> 打開，再按 <strong>確定</strong>。</p>
+<figure class="gui gui--narrow" id="steam-notice"><img src="assets/gui/steam-controller.jpg" width="1050" height="720" loading="lazy" alt="Steam 的「拿起您的控制器！」視窗，下方有「未來不要為遊戲顯示此內容」開關，以及取消和確定按鈕"><figcaption><b>這是 Steam 的一般提醒，不是錯誤。</b>它在說這個遊戲要用手把，手把型號會依你的電腦而不同。請先點一下「未來不要為遊戲顯示此內容」把開關打開（圖中還沒打開），再按綠色的「確定」。這是 Steam 自己的選項，用來不再顯示這個提醒。</figcaption></figure>
+</li>
+<li>
+<p>進入遊戲後，看過遊戲的授權條款，勾選同意。</p>
+</li>
+<li>
+<p>教學模式要進行還是略過，由你自己決定。</p>
+</li>
+<li>
+<p>確認<strong>真的可以開始一場比賽</strong>，然後退出遊戲。</p>
+</li>
+</ol>
+<p><strong>再安裝 Bridge</strong></p>
+<ol start="6">
+<li>執行 GrandTourBridge 的安裝程式，做法見 <a href="start.html#install">KM 30 安裝</a>。</li>
+<li>安裝完成後，Bridge 會自動開啟。</li>
+<li>看過說明後勾選 <strong>I AGREE</strong>，同意 Bridge 存取《環法自行車賽 2025》的記憶體；再保留 <strong>CREATE ROUTE FILE</strong>，建立路線檔。</li>
+<li>按 <strong>START GAME</strong>，接著看 <a href="start.html#first-ride">KM 40 第一次騎乘</a>。</li>
+</ol>
+<h4 id="為什麼要先開一次遊戲">為什麼要先開一次遊戲？</h4>
+<p>第一次開遊戲時，Steam 和遊戲都有自己的視窗要你回應。先處理好，第一次開 Bridge 就會順利很多，Bridge 的面板也不會蓋住這些畫面。這些步驟只要做一次。</p>
+<h4 id="已經先裝了-bridge怎麼辦">已經先裝了 Bridge，怎麼辦？</h4>
+<p>沒關係。在 Bridge 按 <strong>EXIT</strong> 關掉它，照上面第 2 到第 5 步把遊戲準備好，再從桌面開啟 Bridge。</p>
+<h4 id="第一次要用哪種手把">第一次要用哪種手把？</h4>
+<p>由你決定。Xbox 相容的實體手把，直接接上就能用。想用虛擬手把的話，請先自己選好軟體並完成設定，做法請看那套軟體的說明。</p>
+<h4 id="bridge-的-controller-螢幕手把是什麼">Bridge 的 CONTROLLER 螢幕手把是什麼？</h4>
+<p>開始使用 Bridge 之後，偶爾還會遇到只接受手把的遊戲畫面。這時可以用你的手把，或按面板右上角的 <strong>CONTROLLER</strong>，用滑鼠點螢幕手把。它是選用的，需要免費的 ViGEmBus 驅動程式。</p>
+<p><strong>ViGEmBus 和 Bridge 是兩個獨立的程式。</strong> 安裝檔不含它，需要的話請自己到 <a href="https://github.com/nefarius/ViGEmBus/releases">ViGEmBus 的 GitHub 頁面</a>下載 1.22.0。它是驅動程式，安裝時 Windows 會要求系統管理員權限；Bridge 本體則不需要。作者已在 2023 年停止維護，1.22.0 是最後一版。我們還沒有在全新的電腦上，驗證過新安裝 ViGEmBus 再使用 <strong>CONTROLLER</strong>。</p>
+<h4 id="如果還沒完成就按-start-ride">如果還沒完成就按 START RIDE？</h4>
+<p>面板會提醒你先把遊戲的首次設定畫面完成。完成一次之後就不會再出現。</p>
+<h4 id="騎乘中或終點後還會用到手把嗎">騎乘中或終點後，還會用到手把嗎？</h4>
+<p>通常不會。通過終點後 Bridge 會自己顯示騎乘摘要。</p>
+<p>關掉 Bridge、讓遊戲留著，再重開 Bridge 時，遊戲可能跳出「手把已中斷連線」的提示，等你按 A。裝了 ViGEmBus 的話，Bridge 在準備騎乘、暫停、繼續和回主選單時，會替你按一次 A 關掉它，<strong>只針對這個提示</strong>。沒有自動關掉時，面板會告訴你：用手把按 A，或打開 <strong>CONTROLLER</strong> 按 A。</p>
+<h4 id="xbox-game-bar-一直跳出來">Xbox Game Bar 一直跳出來</h4>
+<p>先停止按任何按鍵一下，再點一下遊戲視窗。也可以在 Windows「設定 &gt; 遊戲」關掉 Game Bar 的手把快捷鍵。</p>
+<p>遊戲準備好了，接著<a href="start.html#install">安裝 Bridge</a>。Bridge 使用的其他軟體列在<a href="open-source.html#packages">第三方套件</a>。</p>
+</div></article><article class="chapter" id="install"><header class="chapter__head"><span class="chapter__km">KM 30</span><h2>要怎麼安裝？裝在哪裡？</h2><p class="chapter__lede">你可以隨時解除安裝我們的程式。你每一次踩踏鍛鍊的活動資料，都會繼續保存在你的電腦，不受任何影響。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>自動裝在你自己的使用者資料夾，例如 <code>C:\Users\你的使用者名稱\AppData\Local\Programs\TDF Fitness Bridge</code>，不需要系統管理員權限。</li><li>安裝程式還沒有程式碼簽章，Windows 可能跳出警告。SHA-256 核對一致才執行，不一致就停下來。</li><li>騎乘紀錄另外存放，例如 <code>C:\Users\你的使用者名稱\TDF Bridge</code>，解除安裝也會保留。</li></ol></aside><div class="prose"><h3 id="安裝步驟">安裝步驟</h3>
+<p><strong>安裝之前：</strong> 請先確認《環法自行車賽 2025》可以正常開始比賽，並且已經退出遊戲，做法見 <a href="start.html#first-launch">KM 20 先確認遊戲可以玩</a>。因為 Bridge 裝好後會自動開啟。</p>
+<ol>
+<li>從<a href="https://github.com/runlab-lol-open/grand_tour_bridge/releases/tag/v0.9.0-beta.26">官方下載頁</a>下載安裝程式 <code>GrandTourBridge-Setup-0.9.0-beta.26.exe</code>。</li>
+<li><a href="legal.html#check-file">核對檔案的 SHA-256</a>：<code class="hash">3b49e8df06d2a22569daa59a21a2505382641ad735d45880dbff432c335eef95</code>。<strong>和我們公布的不一樣，或找不到公布的檢查碼，就先停下來</strong>，不要執行這個檔案。</li>
+<li>核對一致後再執行。因為安裝程式<strong>還沒有程式碼簽章</strong>，Windows 可能顯示警告，見<a href="start.html#install-problems">安裝時遇到問題</a>。</li>
+<li>安裝程式會：
+<ul>
+<li>只為你目前的 Windows 使用者安裝，不用選位置；</li>
+<li>不需要重新開機，也不需要系統管理員權限；</li>
+<li>建立開始功能表項目，以及桌面捷徑（除非你取消勾選）。</li>
+</ul>
+</li>
+<li>如果電腦沒有 ViGEmBus，最後可能會顯示一段說明。安裝檔不含 ViGEmBus；想用 Bridge 的螢幕手把時才需要自己安裝（見<a href="start.html#first-launch">手把說明</a>）。</li>
+<li>安裝完成後，Bridge 會自動開啟。看過說明後勾選 <strong>I AGREE</strong>，再保留 <strong>CREATE ROUTE FILE</strong> 建立路線檔。</li>
+</ol>
+<p>安裝後你會看到三個名稱，用途不同。以使用者名稱 <code>Alex</code> 為例：</p>
+<table>
+<thead>
+<tr>
+<th>名稱</th>
+<th>是什麼</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GrandTourBridge</strong></td>
+<td>用來開啟程式的圖示</td>
+<td>桌面和開始功能表</td>
+</tr>
+<tr>
+<td><strong>TDF Fitness Bridge</strong></td>
+<td>程式資料夾，平常不用打開</td>
+<td><code>C:\Users\Alex\AppData\Local\Programs\TDF Fitness Bridge</code></td>
+</tr>
+<tr>
+<td><strong>TDF Bridge</strong></td>
+<td>你的騎乘紀錄和設定</td>
+<td><code>C:\Users\Alex\TDF Bridge</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>AppData</code> 是 Windows 的隱藏資料夾，平常看不到。要找程式的位置，把 <code>%LOCALAPPDATA%\Programs\TDF Fitness Bridge</code> 貼到檔案總管的網址列，再按 Enter。騎乘紀錄和設定在解除安裝後也不會刪掉。</p>
+<h3 id="install-problems">安裝時遇到問題</h3>
+<h4 id="要安裝到哪裡">要安裝到哪裡？</h4>
+<p>不用選。安裝程式會自動裝到你自己的使用者資料夾，只給目前登入的 Windows 使用者，不需要重新開機。實際位置的例子在上面的<a href="start.html#install">安裝步驟</a>。平常從開始功能表或桌面捷徑開啟即可。</p>
+<h4 id="windows-跳出windows-已保護您的電腦">Windows 跳出「Windows 已保護您的電腦」</h4>
+<p>因為安裝程式還沒有程式碼簽章，Windows 認不出發布者。先回頭<a href="legal.html#check-file">核對 SHA-256</a>：</p>
+<ul>
+<li><strong>一致</strong>：這就是我們發布的檔案。要繼續的話，按「其他資訊」，再按「仍要執行」。</li>
+<li><strong>不一致，或沒有可以核對的檢查碼</strong>：停在這裡，刪掉檔案，重新從官方下載頁下載。</li>
+</ul>
+<p>防毒軟體擋下檔案時也一樣，核對之前請不要關閉防護。</p>
+<h4 id="怎麼解除安裝">怎麼解除安裝</h4>
+<p>Windows「設定 &gt; 應用程式 &gt; 已安裝的應用程式」找到 <strong>GrandTourBridge</strong> 解除安裝。騎乘紀錄、設定和 ViGEmBus（如果你裝了）都會保留。</p>
+<p>為什麼安裝程式會被 Windows 或防毒軟體警告、怎麼核對 SHA-256，寫在<a href="legal.html">聲明與安全</a>。</p>
+<h4 id="裝好了下一步">裝好了，下一步</h4>
+<ul>
+<li><strong>還沒自己開過遊戲</strong>：先在 Bridge 按 <strong>EXIT</strong>，照 <a href="start.html#first-launch">KM 20</a> 把遊戲準備好，再開啟 Bridge。</li>
+<li><strong>遊戲已經可以正常比賽</strong>：直接到 <a href="start.html#first-ride">KM 40 第一次騎乘</a>。</li>
+</ul>
+</div></article><article class="chapter" id="first-ride"><header class="chapter__head"><span class="chapter__km">KM 40</span><h2>第一次騎要怎麼開始？</h2><p class="chapter__lede">點兩下桌面上的 GrandTourBridge 圖示就能開始。面板會一步步帶你配對、選賽段、開賽，騎完再帶你存檔。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>請先確認遊戲本身可以正常開始比賽，也關掉了 Steam 的手把提醒，見 <a href="start.html#first-launch">KM 20</a>。已經完成的人，從這裡開始就好。</li><li>配對時先踩幾下喚醒訓練台，並關掉其他正連著它的 App。</li><li>想保留這趟紀錄，就避開標有 <strong>DISCARD</strong> 的按鈕。</li></ol></aside><div class="prose"><figure class="gui app-entry"><div class="app-entry__desk"><img src="assets/gui/app-icon.png" width="256" height="256" alt="GrandTourBridge 的桌面圖示"><span>GrandTourBridge</span></div><figcaption><b>從這裡開始。</b>安裝好之後，桌面上會出現這個圖示，點兩下就能開啟。<br>桌面上沒有的話，按 Windows 鍵，輸入 <b>GrandTourBridge</b>，再按 Enter。</figcaption></figure>
+<p>下面以第 12 站 <strong>Auch → Hautacam</strong> 為例，從開啟 Bridge 一路做到存檔。從選賽段到暫停選單，圖片都是這一站；最後的摘要圖是騎完第 21 站的畫面。</p>
+<ol>
+<li>
+<p><strong>開啟 GrandTourBridge。</strong> 剛安裝完會自動開啟；之後點兩下桌面圖示。遊戲不用自己開，Bridge 會透過 Steam 啟動它。</p>
+<p class="step-check"><b>完成的樣子：</b>出現 SYSTEM COMPATIBILITY & VERSION CHECK，並顯示綠色的 COMPATIBILITY CHECK PASSED。<br><b>卡住了：</b><a href="help.html#incompatible">版本不相容</a></p>
+</li>
+<li>
+<p><strong>同意並準備路線檔，按 START GAME。</strong></p>
+<ul>
+<li>請先看看畫面上的說明，沒問題的話，就勾選 <strong>I AGREE</strong>。這表示你同意 Bridge 在遊戲執行時讀取和寫入遊戲的記憶體，把你踩的力量交給車手，而且只用在離線單人模式。只要勾選一次，以後就不會再問你了。</li>
+<li>看到 <strong>CREATE A ROUTE FILE?</strong> 時，保留已選好的 <strong>CREATE ROUTE FILE</strong>。按 START GAME 開啟遊戲後，Bridge 會在背景從你自己的遊戲讀出路線，約 10 到 20 秒。左下角的卡片會顯示 <strong>READING ROUTES</strong> 的進度，完成後顯示 <strong>ROUTES READY</strong>。一開始就顯示 <strong>ROUTE FILE READY</strong> 的話，不用再做。選 <strong>NOT NOW</strong> 的差別見<a href="start.html#route-file">路線檔</a>。</li>
+<li>按 <strong>START GAME</strong>。Bridge 會縮成左下角的小卡片，Steam 的視窗都看得到。Steam 若還是顯示「拿起您的控制器！」，把「未來不要為遊戲顯示此內容」打開，再按「確定」。有兩個螢幕時，它可能出現在另一個螢幕上。</li>
+</ul>
+<figure class="gui"><img src="assets/gui/first-page.jpg" width="1320" height="740" loading="lazy" alt="Bridge 第一頁：相容性檢查通過、I AGREE 勾選框和路線檔狀態"><figcaption><b>第一頁。</b>上面是遊戲版本檢查，中間右側勾選 I AGREE，下面是路線檔；圖中的路線檔已經建立好。勾選後，右下角的 START GAME 就會亮起。</figcaption></figure>
+<p class="step-check"><b>完成的樣子：</b>遊戲開啟，Bridge 進到配對頁。停在第一頁時，按 NEXT: PAIR DEVICES。<br><b>卡住了：</b>START GAME 變淡，見<a href="help.html#gray-buttons">按鈕按不下去</a>；<a href="help.html#game-not-started">遊戲沒有開起來</a></p>
+</li>
+<li>
+<p><strong>配對裝置，按 LET’S GO。</strong> 先踩幾下喚醒裝置，關掉其他正連著它的 App。</p>
+<ul>
+<li><strong>智慧訓練台</strong>：在 <strong>POWER SOURCE</strong> 選它。踩踏時瓦數會跟著變，<strong>RESISTANCE</strong> 也會自己亮起 <strong>ON</strong>。</li>
+<li><strong>功率計</strong>：一樣在 <strong>POWER SOURCE</strong> 選它，踩踏時確認瓦數會變。Bridge 會提醒這個來源不能改變阻力，直接按 <strong>LET’S GO</strong> 就能騎。</li>
+<li><strong>CADENCE</strong> 和 <strong>HEART RATE</strong> 可以加，也可以略過。</li>
+</ul>
+<figure class="gui"><img src="assets/gui/pairing-ready.jpg" width="1436" height="798" loading="lazy" alt="配對頁：功率、踏頻和心率顯示 CONNECTED，阻力顯示 ON"><figcaption><b>配對頁。</b>功率、踏頻、心率都亮起 CONNECTED，阻力也顯示 ON 了嗎？恭喜你，一切就緒！按下 LET'S GO，用自己的雙腳，盡情感受環法的魅力。<br>SPEED SENSOR 和 CONTROLS 顯示灰色的 UNAVAILABLE 是正常的，不影響騎乘。沒有心率帶也能騎。</figcaption></figure>
+<p class="step-check"><b>完成的樣子：</b>POWER SOURCE 顯示 CONNECTED，踩踏時瓦數會變；用智慧訓練台時，RESISTANCE 顯示 ON。<br><b>卡住了：</b><a href="help.html#connection">找不到裝置</a>、<a href="help.html#no-resistance">有瓦數但沒有阻力</a></p>
+</li>
+<li>
+<p><strong>選賽段，按 NEXT // RIDE CONFIGURATION。</strong> 第一次可以先挑一條<a href="routes.html#try">短的平路</a>。</p>
+<figure class="gui"><img src="assets/gui/stage-hautacam.jpg" width="1308" height="781" loading="lazy" alt="選賽段頁：第 12 站 Auch 到 Hautacam，坡度剖面圖標出 Col du Soulor、Col des Bordères 和 Hautacam"><figcaption><b>選賽段。</b>圖中是第 12 站 Auch 到 Hautacam。下方的剖面圖用顏色代表坡度，並標出每座爬坡的等級、長度和坡度，最後是超級坡 Hautacam。上方可以依地形篩選賽段。</figcaption></figure>
+<p class="step-check"><b>完成的樣子：</b>賽段右邊的圓點變成黃色，下方 CURRENTLY SELECTED ROUTE 顯示你選的那一站。<br><b>卡住了：</b>在<a href="routes.html">路線頁</a>用編號查起點和終點</p>
+</li>
+<li>
+<p><strong>騎乘設定，按 START RIDE。</strong></p>
+<ul>
+<li>在 <strong>PERSONAL PROFILE</strong> 填身高、體重、單車重量和 FTP，按 <strong>SAVE PERSONAL PROFILE</strong>。看到 Not saved yet，表示還沒存，不會擋住開賽；存了之後，你的身材才會影響遊戲裡的速度。</li>
+<li>用 <a href="start.html#ai-difficulty"><strong>AI DIFFICULTY</strong></a> 決定對手多快，用 <a href="physics.html#sim-road"><strong>SLOPE FEEL</strong></a> 決定爬坡踩起來多重，再開啟 <a href="start.html#auto-steering"><strong>AUTO STEERING</strong></a>。</li>
+</ul>
+<figure class="gui"><img src="assets/gui/config.jpg" width="1436" height="798" loading="lazy" alt="騎乘設定頁：個人資料、AI 難度、SLOPE FEEL 和自動轉向"><figcaption><b>騎乘設定。</b>左邊填好個人資料後，按黃色的 SAVE PERSONAL PROFILE。存好之後，黃色會移到右下角的 START RIDE，按 Enter 或用滑鼠點都能開始；下次再來，一開始就停在 START RIDE。圖中的數值只是例子。中間調 AI DIFFICULTY 和 SLOPE FEEL，右邊開關自動轉向。</figcaption></figure>
+<p class="step-check"><b>完成的樣子：</b>按下 START RIDE 後，Bridge 會準備遊戲並進到起跑線。畫面說正在等訓練台或瓦數時，它會在準備好之後自己開始。<br><b>卡住了：</b>START RIDE 變淡，見<a href="help.html#gray-buttons">按鈕按不下去</a></p>
+</li>
+<li>
+<p><strong>開始踩。</strong> HUD 會顯示你的數據。</p>
+<figure class="gui"><img src="assets/gui/riding.jpg" width="1456" height="819" loading="lazy" alt="第 12 站騎乘畫面，上方是 Bridge 的 HUD：功率、心率、踏頻、時間、速度、距離、爬升和路線地圖"><figcaption><b>騎乘中。</b>上方一整排數據和右上角的路線地圖是 Bridge 的 HUD，其他是遊戲自己的畫面。左上角遊戲寫 178.0 km，右上角 Bridge 寫 35.6 km，兩個都沒有錯，見<a href="start.html#distance">為什麼距離不一樣</a>。</figcaption></figure>
+<p><strong>騎到一半想調整，就按 Esc。</strong> 畫面會跳出 Bridge 的 <strong>SESSION PAUSED</strong> 選單，比賽和紀錄都會暫停，慢慢調就好。按 Esc 沒反應時，改按畫面上的 <strong>MENU</strong>。</p>
+<ul>
+<li><strong>跟不上集團？</strong> 調低 <strong>AI DIFFICULTY</strong>，再按 <strong>RESUME RIDE</strong>。這會降低對手的出力，計時賽維持原本的配速。</li>
+<li><strong>爬坡太重？</strong> 使用可控訓練台時，調低 <strong>SLOPE FEEL</strong>。它改變模擬的坡度，同樣瓦數下不會直接改變遊戲裡的車速。</li>
+</ul>
+<figure class="gui gui--narrow"><img src="assets/gui/paused.jpg" width="580" height="570" loading="lazy" alt="SESSION PAUSED 暫停選單：AI 難度、SLOPE FEEL、自動轉向和 RESUME RIDE"><figcaption><b>按 Esc 跳出的 SESSION PAUSED 選單。</b>可以調整 AI 難度、SLOPE FEEL 和自動轉向，或按 RECONNECT DEVICES 重新連接裝置。按 RESUME RIDE 回到比賽。</figcaption></figure>
+<p class="step-check"><b>完成的樣子：</b>車手隨著你的瓦數前進。按 RESUME RIDE 會回到比賽。<br><b>卡住了：</b><a href="help.html#reconnect">騎到一半斷線</a>；想提早結束，見<a href="outputs.html#save-or-discard">中途結束與存檔</a></p>
+</li>
+<li>
+<p><strong>通過終點，看摘要，按 SAVE &amp; EXIT TO DESKTOP。</strong> Bridge 會自己顯示騎乘摘要，不用操作遊戲的成績畫面。想接著騎，按 <strong>SAVE &amp; RIDE ANOTHER STAGE</strong>；領先完賽時，<a href="outputs.html#next-stage">遊戲會先把比賽跑完</a>，再自己回到選單。</p>
+<figure class="gui"><img src="assets/gui/summary.jpg" width="1162" height="780" loading="lazy" alt="騎乘摘要頁：平均功率、距離、心率、BikeStress 和騎乘照片"><figcaption><b>騎乘摘要。</b>看到綠色的 SAVED ON THIS PC，紀錄就已經寫進你的電腦。中間的 OPEN ACTIVITY FOLDER 可以打開存檔資料夾，下面是自動拍下的照片。按 SHOW SEGMENTS，可以看每個路段的成績和有沒有<a href="outputs.html#segments">破 PB</a>。</figcaption></figure>
+<p class="step-check"><b>完成的樣子：</b>顯示 SAVED ON THIS PC。按 OPEN ACTIVITY FOLDER，資料夾裡有 <code>activity.fit</code>。<br><b>卡住了：</b><a href="outputs.html#save-or-discard">哪些按鈕會保留紀錄</a></p>
+</li>
+</ol>
+<h3 id="route-file">路線檔：選 CREATE ROUTE FILE 還是 NOT NOW？</h3>
+<figure class="gui"><img src="assets/gui/route-choice.jpg" width="1306" height="731" loading="lazy" alt="第一頁的 CREATE A ROUTE FILE? 問題，已選好 CREATE ROUTE FILE，旁邊是 NOT NOW"><figcaption><b>建議保留 CREATE ROUTE FILE。</b>它已經預先選好，直接按 START GAME 就會在背景建立。</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>有路線檔</th>
+<th>選 NOT NOW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>騎乘和 FIT 紀錄</td>
+<td>有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>路線地圖、坡度剖面</td>
+<td>有</td>
+<td>沒有</td>
+</tr>
+<tr>
+<td>FIT 檔裡的虛擬 GPS</td>
+<td>有</td>
+<td>沒有</td>
+</tr>
+<tr>
+<td>自動拍照</td>
+<td>開賽、爬坡、衝刺點、地名、終點</td>
+<td>開賽、地名，以及每 5 公里</td>
+</tr>
+<tr>
+<td>sim road</td>
+<td>坡度、路面、風和跟車</td>
+<td>有坡度，順逆風以 0 計算</td>
+</tr>
+</tbody>
+</table>
+<p>選了 <strong>NOT NOW</strong>，選賽段時會看到 <strong>MISSING ROUTE DATA FILE</strong>，還是可以騎。之後想補建，回到第一頁（遊戲開著時標題是 <strong>GAME MENU</strong>）按 <strong>CREATE ROUTE FILE</strong>，讀完就能用，不用重開。它只讀取你的遊戲檔案，不會更改。</p>
+<p>在騎乘設定裡存入的 FTP，會用來計算 <a href="outputs.html#bikestress">BikeStress</a>。</p>
+</div></article><article class="chapter" id="ai-difficulty"><header class="chapter__head"><span class="chapter__km">KM 50</span><h2>跟不上集團怎麼辦？</h2><p class="chapter__lede">跟不上？別氣餒！把 AI 難度調低，其他車手就會按比例放慢，讓你更容易待在集團裡，一路騎到終點。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>AI 1.0 是遊戲原本的速度；0.5 時其他車手只用自己一半的功率。</li><li>實測 Stage 33：AI 1.0 要約 5 W/kg 才留得在集團裡。</li><li>AI 0.5 時，200 W 在我們的測試裡可以留在集團中完賽。</li></ol></aside><div class="prose"><div class="callout tip"><span class="title">一句話</span>
+<p><strong>跟不上集團？</strong> 按 Esc，調低 <strong>AI DIFFICULTY</strong>，再按 <strong>RESUME RIDE</strong>。這會降低對手的出力，計時賽維持原本的配速。</p>
+<p><strong>爬坡太重？</strong> 使用可控訓練台時，按 Esc 調低 <strong>SLOPE FEEL</strong>。它改變的是訓練台模擬的坡度，同樣瓦數下不會直接改變遊戲裡的車速。</p>
+</div>
+<p><strong>AI DIFFICULTY</strong> 1.0 是遊戲原本的速度；數值越低，其他車手就以自己功率的那個比例騎。計時賽維持遊戲原本的配速。</p>
+<p>有兩個地方可以調，開賽前和騎到一半都行：</p>
+<h4 id="開賽前調整-ai-difficulty">開賽前調整 AI DIFFICULTY</h4>
+<p>選好賽段後，在 <strong>RIDE CONFIGURATION</strong> 找到中間的 <strong>AI DIFFICULTY</strong>，按左邊的箭頭調低。</p>
+<figure class="gui"><img src="assets/gui/ai-config.jpg" width="1896" height="1056" loading="lazy" alt="騎乘設定頁，紅框圈出 AI DIFFICULTY"><figcaption><b>紅框就是 AI DIFFICULTY。</b>1.0 是遊戲原本的速度，也是最高值。</figcaption></figure>
+<h4 id="騎乘中也能調整-ai-difficulty">騎乘中也能調整 AI DIFFICULTY</h4>
+<p>覺得太吃力，就按 <strong>Esc</strong>。畫面會顯示 <strong>SESSION PAUSED</strong>，比賽和紀錄都會暫停。按 <strong>AI DIFFICULTY</strong> 旁邊的 <strong>−</strong> 調低，再按 <strong>RESUME RIDE</strong>，回到比賽後就會生效。</p>
+<figure class="gui gui--narrow"><img src="assets/gui/ai-paused.jpg" width="580" height="690" loading="lazy" alt="暫停選單，紅框圈出 AI DIFFICULTY 和減號按鈕"><figcaption><b>紅框裡的 − 就是調低 AI 難度。</b></figcaption></figure>
+<h4 id="ai-difficulty-要調到多少">AI DIFFICULTY 要調到多少？</h4>
+<p>AI 1.0 時集團很快。我們在 <a href="routes.html#route-33">Stage 33（Paris-Nice，Dijon → Mâcon）</a>用自製的測試裝置代替真人實測，車手約 70 kg，整趟同一功率：</p>
+<table>
+<thead>
+<tr>
+<th>功率</th>
+<th>W/kg</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400 W</td>
+<td>5.7</td>
+<td>在集團前面，184 人中第 15 名</td>
+</tr>
+<tr>
+<td>350 W</td>
+<td>5.0</td>
+<td>在集團裡，和主集團同時間</td>
+</tr>
+<tr>
+<td>300 W</td>
+<td>4.3</td>
+<td>掉出集團，落後 16 分鐘</td>
+</tr>
+</tbody>
+</table>
+<p>用同一個裝置測試，AI 0.5 時，200 W 可以在集團中完賽。這些是特定賽段和體重的結果，當作起點就好：不同賽段會不同，山岳賽段需要更高的功率。維持不了約 5 W/kg，就把 AI 難度調低。</p>
+<p>為什麼留在集團裡會省這麼多力氣，見<a href="physics.html#drafting">風和跟車怎麼影響阻力？</a>。</p>
+</div></article><article class="chapter" id="riding"><header class="chapter__head"><span class="chapter__km">KM 60</span><h2>騎乘中畫面上有什麼？</h2><p class="chapter__lede">騎乘時你只要專心踩。數據疊在遊戲畫面上，車手會自己留在路上，訓練台斷線也會自己接回來。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>HUD 顯示功率、速度、坡度、剩餘距離、路線地圖和剖面圖。</li><li>開啟 Auto Steering：你只負責踩，Bridge 自動轉向。</li><li>按 <strong>Esc</strong> 暫停；斷線時畫面顯示 TRAINER RECONNECTING。</li></ol></aside><div class="prose"><h3 id="hud">HUD</h3>
+<p>HUD 疊在遊戲畫面上，顯示功率、速度、坡度、剩餘距離、路線地圖和賽段剖面圖。路線地圖會自動縮放，讓每條路線都完整放進框內。HUD 屬於<a href="open-source.html#open-modules">開放的部分</a>。</p>
+<h3 id="distance">為什麼遊戲和 Bridge 的距離不一樣？</h3>
+<p>遊戲把路線縮短了，但畫面上仍顯示真實賽段的長度，所以遊戲顯示的距離大約是 Bridge 的五倍。例如第 12 站，遊戲寫還剩 178.0 km，Bridge 寫 35.6 km。<strong>Bridge 顯示的是你實際騎的公里數</strong>，摘要和 FIT 檔也用這個距離。</p>
+<h3 id="auto-steering">自動轉向</h3>
+<p>騎乘中你只負責踩，轉向交給我們。在騎乘設定選 <strong>AUTO STEERING: ON</strong>，Bridge 會自動讓車手沿著路線前進、過彎、留在路上，你不需要手把，也不用碰鍵盤。自動轉向由閉源核心處理，原因見<a href="open-source.html#closed-parts">不開放的部分</a>。</p>
+<h3 id="斷線和暫停">斷線和暫停</h3>
+<p>訓練台斷線時，畫面會顯示 <strong>TRAINER RECONNECTING - NO ACTION NEEDED</strong>，連回來後自動繼續；如果畫面變成 <strong>SESSION PAUSED</strong>，比賽和紀錄都停在原地，處理方式見<a href="help.html#reconnect">騎到一半斷線</a>。想暫停時按 <strong>Esc</strong>。騎完之後會得到哪些檔案，見<a href="outputs.html#outputs">騎完會得到什麼？</a>。</p>
+<p>HUD 是<a href="open-source.html#open-modules">開放的模組</a>之一。</p>
+</div></article></div><nav class="stage-pager" aria-label="上一站與下一站"><a class="prev" href="index.html"><small>← 上一站</small><span>首頁</span></a><a class="next" href="routes.html"><small>下一站 · STAGE 02 →</small><span>路線</span></a></nav></main><footer class="race-foot"><div class="race-foot__inner"><div class="race-foot__brand"><span class="brand__mark" aria-hidden="true"></span><div><b>GRANDTOUR<i>BRIDGE</i></b><br><span>把智慧訓練台接上自行車遊戲</span></div></div><nav class="race-foot__nav" aria-label="頁尾導覽"><a href="index.html">首頁</a><a href="start.html">開始騎</a><a href="routes.html">路線</a><a href="outputs.html">騎乘紀錄</a><a href="physics.html">物理</a><a href="help.html">疑難排解</a><a href="open-source.html">開源與測試</a><a href="report.html">回報問題</a><a href="legal.html">聲明</a></nav><p class="race-foot__note">GrandTourBridge 是 runlab.lol 的獨立專案：為《環法自行車賽 2025》遊戲製作的免費、非官方智慧訓練台整合，與遊戲開發商、發行商及 A.S.O. 無關，也未獲其認可或贊助。Bridge 不連網、不上傳任何資料。</p></div></footer><dialog class="zoom" aria-label="放大圖片"><button type="button" class="zoom__close">關閉 ✕</button><div class="zoom__pane"><img alt=""></div></dialog><script>
+  (() => {
+    // Menu button (narrow screens): Enter/Space open it, Esc closes it and gives the focus back.
+    const button = document.getElementById('nav-toggle'), nav = document.getElementById('race-nav');
+    const set = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (open) nav.style.setProperty('--room', `${innerHeight - Math.ceil(document.querySelector('.race-bar__inner .brand').getBoundingClientRect().bottom) - 28}px`);
+    };
+    button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { set(false); button.focus(); } });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('resize', () => { if (button.getAttribute('aria-expanded') === 'true') set(true); });
+    // Teaching pictures open larger, in their own scrolling pane.
+    const box = document.querySelector('dialog.zoom'), big = box.querySelector('img');
+    document.querySelectorAll('figure.gui:not(.app-entry) > img').forEach((img) => {
+      const open = document.createElement('button');
+      open.type = 'button'; open.className = 'zoom__open'; open.setAttribute('aria-label', `放大圖片：${img.alt}`);
+      img.replaceWith(open); open.append(img);
+      const hint = document.createElement('span'); hint.className = 'zoom__hint'; hint.textContent = '點圖放大'; hint.setAttribute('aria-hidden', 'true'); open.append(hint);
+      open.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; big.style.setProperty('--w', `${img.getAttribute('width')}px`); box.showModal(); });
+    });
+    box.addEventListener('click', (e) => { if (e.target !== big) box.close(); });
+  })();
+</script></body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Physics | GrandTourBridge</title><meta name="description" content="The sim road formula, slope, road surface, wind and drafting"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/tdf.css"></head><body class="page-physics"><a class="skip" href="#content">Skip to content</a><header class="race-bar"><div class="race-bar__inner"><a class="brand" href="index.html" aria-label="GrandTourBridge home"><span class="brand__mark" aria-hidden="true"></span><span class="brand__text">GRANDTOUR<b>BRIDGE</b></span></a><button type="button" class="nav-toggle__btn" id="nav-toggle" aria-label="Site menu" aria-expanded="false" aria-controls="race-nav"><span></span><span></span><span></span></button><nav class="race-nav" id="race-nav" aria-label="Site navigation"><a href="index.html">Home</a><a href="start.html"><span class="race-nav__no">01</span>Get started</a><a href="routes.html"><span class="race-nav__no">02</span>Routes</a><a href="outputs.html"><span class="race-nav__no">03</span>Your rides</a><a href="physics.html" aria-current="page"><span class="race-nav__no">04</span>Physics</a><a href="help.html"><span class="race-nav__no">05</span>Help</a><a href="open-source.html"><span class="race-nav__no">06</span>Open source</a><a href="report.html"><span class="race-nav__no">07</span>Report</a><a href="legal.html"><span class="race-nav__no">08</span>Legal</a><a class="race-nav__lang" href="../physics.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a></nav></div><div class="race-bar__stripe" aria-hidden="true"></div></header><main id="content"><section class="stage-head stage-head--dots"><div class="stage-head__inner"><div class="stage-head__no"><small>STAGE</small>04</div><div><p class="stage-head__kicker">Physics</p><h1>Where the resistance comes from</h1><p class="stage-head__sub">The sim road formula, slope, road surface, wind and drafting</p></div></div><div class="stage-head__real"><figure class="hero-stage hero-stage--head" aria-label="Stage 16 profile: Montpellier › Mont Ventoux"><div class="hero-stage__plot"><svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,124.4 L5.0,124.6 L10.0,124.5 L15.0,124.1 L20.0,123.7 L25.0,124.0 L30.0,124.1 L35.0,123.8 L40.0,123.8 L45.0,123.8 L50.0,123.6 L55.0,123.7 L60.0,123.4 L65.0,123.2 L70.0,122.8 L75.0,122.4 L80.0,121.9 L85.0,121.4 L90.0,121.1 L95.0,120.9 L100.0,121.2 L105.0,120.8 L110.0,120.6 L115.0,121.2 L120.0,121.7 L125.0,121.7 L130.0,121.5 L135.0,121.5 L140.0,121.5 L145.0,121.8 L150.0,122.1 L155.0,122.3 L160.0,121.7 L165.0,121.5 L170.0,121.1 L175.0,120.6 L180.0,120.4 L185.0,121.4 L190.0,121.2 L195.0,121.7 L200.0,122.9 L205.0,123.8 L210.0,124.0 L215.0,123.6 L220.0,122.6 L225.0,123.5 L230.0,124.9 L235.0,124.2 L240.0,122.8 L245.0,122.4 L250.0,121.6 L255.0,121.1 L260.0,120.7 L265.0,120.6 L270.0,121.1 L275.0,121.4 L280.0,121.0 L285.0,121.4 L290.0,121.2 L295.0,121.7 L300.0,122.3 L305.0,122.1 L310.0,122.4 L315.0,122.6 L320.0,122.0 L325.0,121.9 L330.0,122.0 L335.0,122.3 L340.0,122.8 L345.0,122.8 L350.0,123.4 L355.0,123.9 L360.0,123.9 L365.0,124.0 L370.0,123.9 L375.0,123.6 L380.0,123.6 L385.0,123.6 L390.0,123.8 L395.0,123.7 L400.0,123.4 L405.0,123.2 L410.0,122.9 L415.0,122.9 L420.0,122.9 L425.0,123.0 L430.0,123.4 L435.0,123.4 L440.0,122.6 L445.0,121.9 L450.0,121.3 L455.0,121.6 L460.0,122.2 L465.0,123.3 L470.0,123.7 L475.0,123.7 L480.0,122.3 L485.0,121.7 L490.0,121.9 L495.0,122.4 L500.0,122.9 L505.0,123.4 L510.0,122.8 L515.0,122.7 L520.0,122.7 L525.0,122.8 L530.0,122.3 L535.0,121.2 L540.0,121.1 L545.0,119.6 L550.0,118.3 L555.0,118.3 L560.0,118.6 L565.0,118.6 L570.0,118.7 L575.0,119.0 L580.0,119.4 L585.0,118.9 L590.0,118.3 L595.0,117.6 L600.0,117.3 L605.0,118.1 L610.0,119.5 L615.0,121.3 L620.0,122.6 L625.0,123.4 L630.0,123.2 L635.0,123.6 L640.0,123.4 L645.0,123.4 L650.0,123.3 L655.0,123.2 L660.0,123.1 L665.0,122.9 L670.0,122.5 L675.0,122.0 L680.0,121.3 L685.0,121.6 L690.0,122.9 L695.0,123.9 L700.0,124.3 L705.0,124.8 L710.0,124.6 L715.0,125.1 L720.0,125.6 L725.0,125.7 L730.0,126.0 L735.0,125.8 L740.0,126.0 L745.0,125.8 L750.0,125.9 L755.0,126.0 L760.0,125.9 L765.0,126.0 L770.0,125.9 L775.0,125.9 L780.0,125.7 L785.0,125.2 L790.0,124.9 L795.0,124.1 L800.0,124.3 L805.0,124.1 L810.0,123.0 L815.0,123.3 L820.0,124.8 L825.0,125.2 L830.0,125.7 L835.0,125.7 L840.0,125.4 L845.0,124.9 L850.0,124.8 L855.0,125.2 L860.0,125.3 L865.0,125.1 L870.0,124.9 L875.0,124.7 L880.0,124.9 L885.0,125.0 L890.0,125.1 L895.0,125.2 L900.0,125.4 L905.0,125.7 L910.0,125.7 L915.0,125.8 L920.0,125.5 L925.0,125.3 L930.0,125.2 L935.0,125.1 L940.0,124.9 L945.0,124.4 L950.0,124.3 L955.0,124.0 L960.0,123.7 L965.0,123.3 L970.0,122.6 L975.0,121.4 L980.0,121.1 L985.0,120.5 L990.0,119.7 L995.0,119.1 L1000.0,119.4 L1005.0,118.9 L1010.0,118.6 L1015.0,118.3 L1020.0,118.0 L1025.0,117.3 L1030.0,116.7 L1035.0,116.0 L1040.0,115.2 L1045.0,115.0 L1050.0,114.3 L1055.0,113.8 L1060.0,112.7 L1065.0,111.6 L1070.0,110.6 L1075.0,109.1 L1080.0,107.3 L1085.0,105.6 L1090.0,103.7 L1095.0,101.4 L1100.0,98.5 L1105.0,95.6 L1110.0,92.2 L1115.0,88.7 L1120.0,85.7 L1125.0,82.8 L1130.0,80.2 L1135.0,77.6 L1140.0,74.8 L1145.0,72.1 L1150.0,69.2 L1155.0,67.4 L1160.0,65.7 L1165.0,64.1 L1170.0,62.0 L1175.0,59.5 L1180.0,56.8 L1185.0,54.3 L1190.0,51.5 L1195.0,48.3 L1200.0,46.0 L1200,150 L0,150 Z" class="area"></path><path d="M0.0,124.4 L5.0,124.6 L10.0,124.5 L15.0,124.1 L20.0,123.7 L25.0,124.0 L30.0,124.1 L35.0,123.8 L40.0,123.8 L45.0,123.8 L50.0,123.6 L55.0,123.7 L60.0,123.4 L65.0,123.2 L70.0,122.8 L75.0,122.4 L80.0,121.9 L85.0,121.4 L90.0,121.1 L95.0,120.9 L100.0,121.2 L105.0,120.8 L110.0,120.6 L115.0,121.2 L120.0,121.7 L125.0,121.7 L130.0,121.5 L135.0,121.5 L140.0,121.5 L145.0,121.8 L150.0,122.1 L155.0,122.3 L160.0,121.7 L165.0,121.5 L170.0,121.1 L175.0,120.6 L180.0,120.4 L185.0,121.4 L190.0,121.2 L195.0,121.7 L200.0,122.9 L205.0,123.8 L210.0,124.0 L215.0,123.6 L220.0,122.6 L225.0,123.5 L230.0,124.9 L235.0,124.2 L240.0,122.8 L245.0,122.4 L250.0,121.6 L255.0,121.1 L260.0,120.7 L265.0,120.6 L270.0,121.1 L275.0,121.4 L280.0,121.0 L285.0,121.4 L290.0,121.2 L295.0,121.7 L300.0,122.3 L305.0,122.1 L310.0,122.4 L315.0,122.6 L320.0,122.0 L325.0,121.9 L330.0,122.0 L335.0,122.3 L340.0,122.8 L345.0,122.8 L350.0,123.4 L355.0,123.9 L360.0,123.9 L365.0,124.0 L370.0,123.9 L375.0,123.6 L380.0,123.6 L385.0,123.6 L390.0,123.8 L395.0,123.7 L400.0,123.4 L405.0,123.2 L410.0,122.9 L415.0,122.9 L420.0,122.9 L425.0,123.0 L430.0,123.4 L435.0,123.4 L440.0,122.6 L445.0,121.9 L450.0,121.3 L455.0,121.6 L460.0,122.2 L465.0,123.3 L470.0,123.7 L475.0,123.7 L480.0,122.3 L485.0,121.7 L490.0,121.9 L495.0,122.4 L500.0,122.9 L505.0,123.4 L510.0,122.8 L515.0,122.7 L520.0,122.7 L525.0,122.8 L530.0,122.3 L535.0,121.2 L540.0,121.1 L545.0,119.6 L550.0,118.3 L555.0,118.3 L560.0,118.6 L565.0,118.6 L570.0,118.7 L575.0,119.0 L580.0,119.4 L585.0,118.9 L590.0,118.3 L595.0,117.6 L600.0,117.3 L605.0,118.1 L610.0,119.5 L615.0,121.3 L620.0,122.6 L625.0,123.4 L630.0,123.2 L635.0,123.6 L640.0,123.4 L645.0,123.4 L650.0,123.3 L655.0,123.2 L660.0,123.1 L665.0,122.9 L670.0,122.5 L675.0,122.0 L680.0,121.3 L685.0,121.6 L690.0,122.9 L695.0,123.9 L700.0,124.3 L705.0,124.8 L710.0,124.6 L715.0,125.1 L720.0,125.6 L725.0,125.7 L730.0,126.0 L735.0,125.8 L740.0,126.0 L745.0,125.8 L750.0,125.9 L755.0,126.0 L760.0,125.9 L765.0,126.0 L770.0,125.9 L775.0,125.9 L780.0,125.7 L785.0,125.2 L790.0,124.9 L795.0,124.1 L800.0,124.3 L805.0,124.1 L810.0,123.0 L815.0,123.3 L820.0,124.8 L825.0,125.2 L830.0,125.7 L835.0,125.7 L840.0,125.4 L845.0,124.9 L850.0,124.8 L855.0,125.2 L860.0,125.3 L865.0,125.1 L870.0,124.9 L875.0,124.7 L880.0,124.9 L885.0,125.0 L890.0,125.1 L895.0,125.2 L900.0,125.4 L905.0,125.7 L910.0,125.7 L915.0,125.8 L920.0,125.5 L925.0,125.3 L930.0,125.2 L935.0,125.1 L940.0,124.9 L945.0,124.4 L950.0,124.3 L955.0,124.0 L960.0,123.7 L965.0,123.3 L970.0,122.6 L975.0,121.4 L980.0,121.1 L985.0,120.5 L990.0,119.7 L995.0,119.1 L1000.0,119.4 L1005.0,118.9 L1010.0,118.6 L1015.0,118.3 L1020.0,118.0 L1025.0,117.3 L1030.0,116.7 L1035.0,116.0 L1040.0,115.2 L1045.0,115.0 L1050.0,114.3 L1055.0,113.8 L1060.0,112.7 L1065.0,111.6 L1070.0,110.6 L1075.0,109.1 L1080.0,107.3 L1085.0,105.6 L1090.0,103.7 L1095.0,101.4 L1100.0,98.5 L1105.0,95.6 L1110.0,92.2 L1115.0,88.7 L1120.0,85.7 L1125.0,82.8 L1130.0,80.2 L1135.0,77.6 L1140.0,74.8 L1145.0,72.1 L1150.0,69.2 L1155.0,67.4 L1160.0,65.7 L1165.0,64.1 L1170.0,62.0 L1175.0,59.5 L1180.0,56.8 L1185.0,54.3 L1190.0,51.5 L1195.0,48.3 L1200.0,46.0" class="line"></path></svg><span class="hero-stage__mark hero-stage__mark--start" style="left:0%;top:82.94979599077523%"><i></i><em>Montpellier</em></span><span class="hero-stage__mark hero-stage__mark--finish" style="left:100%;top:30.666666666666664%"><i></i><em>Mont Ventoux</em></span></div></figure></div></section><nav class="roadbook" aria-label="Chapters on this page"><span class="roadbook__label">On this stage</span><ol><li><a href="#sim-road"><span>KM 00</span>How does sim road turn the road into resistance?</a></li><li><a href="#grade-rolling"><span>KM 10</span>How do slope and road surface change the resistance?</a></li><li><a href="#wind-draft"><span>KM 20</span>How do wind and drafting change the resistance?</a></li></ol></nav><div class="chapters"><article class="chapter" id="sim-road"><header class="chapter__head"><span class="chapter__km">KM 00</span><h2>How does sim road turn the road into resistance?</h2><p class="chapter__lede">The Bridge does not set a resistance value directly. It tells your trainer about the slope, road surface, wind and drafting, and the trainer works out the resistance itself, like riding outdoors.</p></header><aside class="points" aria-label="Key points"><h3>Key points</h3><ol><li>Nothing to set up: choose your smart trainer under <strong>POWER SOURCE</strong> and the resistance follows the road in the game by itself.</li><li>Resistance = climbing + rolling + air. Each part matches a value we send.</li><li>sim road has been ridden on a real ThinkRider X703, over both ANT+ and Bluetooth.</li></ol></aside><div class="prose"><h3 id="what-is-sim-road">What is sim road?</h3>
+<div class="callout warn"><span class="title">What we have tested</span>
+<p>sim road has been ridden on a real ThinkRider X703, over both ANT+ and Bluetooth. The resistance may feel different on trainers from other brands.</p>
+</div>
+<p>Choose your smart trainer under <strong>POWER SOURCE</strong> on the pairing page, and <strong>RESISTANCE</strong> uses the same trainer automatically. sim road starts when the ride starts; there is no separate mode to switch on. With a power meter, or a trainer that cannot take resistance commands, there is no sim road and the game uses only your watts.</p>
+<p>During the ride, the Bridge sends the road conditions in the game to your trainer, and the trainer works out the resistance: climbs get harder, cobbles get heavier, headwinds hold you back, and the bunch shelters you. The full principle and formula are <a href="#formula">below</a>.</p>
+<p><strong>Slopes too light or too heavy?</strong> Change <strong>SLOPE FEEL</strong> in the ride configuration or the pause menu, from 50% to 200%. 100% is the slope as it is in the game. It changes only your trainer and does not directly change your speed in the game at the same watts. Above 100% only climbs get heavier, and the slope we send is at most 20%.</p>
+<p>Your trainer decides how much resistance it really gives. At 100%, our X703 gives about 60% to 70% of the calculated value (about 68% on the latest ride, worked out from the power and speed the trainer reports). If the slopes do not feel strong enough, just raise <strong>SLOPE FEEL</strong>. Over ANT+, we could not see wind and drafting change the resistance.</p>
+<p><strong>Don’t worry about being dropped by the bunch</strong>: you can adjust <a href="start.html#ai-difficulty">AI DIFFICULTY</a> so your rivals match your level. It changes only their power, not how hard your pedals feel.</p>
+<p>Until you save your weight, sim road counts 70 kg for you and 8 kg for the bike.</p>
+<h3 id="formula">The full formula</h3>
+<p>With sim road, the Bridge does not set a resistance value directly. It tells your smart trainer about the road in the game, and the trainer works out the resistance itself, like riding outdoors. This is the standard way for smart trainers; both FE-C and FTMS have this “simulation mode”.</p>
+<h4 id="the-formula">The formula</h4>
+<p>When you ride, your power goes into three kinds of resistance, and force times speed is power:</p>
+<div class="formula">P = v · [ m·g·sin θ + C<sub>rr</sub>·m·g·cos θ + ½·K·(v + w)²·D ]</div>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>The power you need to put out</td>
+<td>W</td>
+</tr>
+<tr>
+<td>v</td>
+<td>Speed</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>m</td>
+<td>Total mass = you + bike</td>
+<td>kg</td>
+</tr>
+<tr>
+<td>g</td>
+<td>Gravitational acceleration, 9.81</td>
+<td>m/s²</td>
+</tr>
+<tr>
+<td>θ</td>
+<td>Angle of the road</td>
+<td>radians</td>
+</tr>
+<tr>
+<td>C<sub>rr</sub></td>
+<td>Rolling resistance coefficient, set by the road surface</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Air resistance coefficient</td>
+<td>kg/m</td>
+</tr>
+<tr>
+<td>w</td>
+<td>Wind speed from the front (headwind positive, tailwind negative)</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Drafting factor, 1 = fully in the wind</td>
+<td>0 to 1</td>
+</tr>
+</tbody>
+</table>
+<p>Inside the brackets are climbing, rolling and air resistance, in that order. Each one matches a value the Bridge actually sends to your trainer. Read on in order:</p>
+<ul>
+<li><strong><a href="physics.html#grade">Slope</a></strong>: the part of gravity along the road</li>
+<li><strong><a href="physics.html#rolling">Road surface</a></strong>: rolling resistance and how we handle the FE-C limit</li>
+<li><strong><a href="physics.html#wind-angle">Wind angle</a></strong>: headwind and crosswind</li>
+<li><strong><a href="physics.html#aero">Air resistance</a></strong>: grows with the square of speed</li>
+<li><strong><a href="physics.html#drafting">Drafting</a></strong>: your place in the bunch</li>
+<li><strong><a href="physics.html#examples">Worked examples</a></strong>: everything added up</li>
+<li><strong><a href="#what-we-send">What the Bridge actually sends</a></strong>: the FE-C and FTMS fields</li>
+<li><strong><a href="#game-speed">Speed in the game</a></strong>: and the parts we do not publish</li>
+</ul>
+<h3 id="what-we-send">What the Bridge actually sends</h3>
+<p>The Bridge does not set a resistance value directly. It sends the road conditions, and the trainer works out the resistance from the flywheel speed it measures. Brands may handle the details differently, so the feel can vary.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>FE-C</th>
+<th>FTMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slope</td>
+<td>Steps of 0.01%, range ±200%</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Rolling resistance C<sub>rr</sub></td>
+<td>Steps of 0.00005, at most 0.0127; anything above is converted into slope</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Headwind w</td>
+<td>Steps of 1 km/h, range ±127 km/h</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Drafting factor D</td>
+<td>Steps of 0.01</td>
+<td>No such field; included in the air resistance coefficient</td>
+</tr>
+<tr>
+<td>Air resistance coefficient K</td>
+<td>0.51 kg/m</td>
+<td>Yes (already multiplied by D)</td>
+</tr>
+<tr>
+<td>Body and bike weight</td>
+<td>From PERSONAL PROFILE (70 kg and 8 kg until saved)</td>
+<td>Not part of the protocol</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>We send only during a real race and only when every value is valid. We stop after the finish, in menus and when data is missing.</li>
+<li>Values outside the range are never sent blindly, and every command we send is logged.</li>
+</ul>
+<h3 id="game-speed">Who works out the speed in the game?</h3>
+<p>The game works out your rider’s speed on screen from your watts and its own physics. Once you save your height and weight, your build affects the speed too. Time trials, and one-day races without a reference rider, do not use your body data.</p>
+<p>The game provides the road surface, the wind and how sheltered you are. How these come about inside the game, and the game’s own speed model, belong to its makers. We do not publish that research, only the conversion the Bridge does itself.</p>
+<p>The details of each kind of resistance are in two chapters: <a href="physics.html#grade-rolling">slope and road surface</a> and <a href="physics.html#wind-draft">wind and drafting</a>. The source code of the sim road conversion belongs to the <a href="open-source.html#open-modules">open parts</a>; for how we test it, see <a href="open-source.html#testing">How do we test?</a></p>
+</div></article><article class="chapter" id="grade-rolling"><header class="chapter__head"><span class="chapter__km">KM 10</span><h2>How do slope and road surface change the resistance?</h2><p class="chapter__lede">The slope decides how hard gravity pulls you back, and the road surface decides how much energy your tyres lose as they roll. Both grow with total mass.</p></header><aside class="points" aria-label="Key points"><h3>Key points</h3><ol><li>Climbing resistance = m·g·sin θ. With 78 kg in total, a 5% climb at 15 km/h takes about 160 W.</li><li>C<sub>rr</sub> can reach 0.04 on cobbles; on asphalt it is about 0.004.</li><li>FE-C can send at most 0.0127. The Bridge turns the rest into a little extra slope, so the total resistance stays the same.</li></ol></aside><div class="prose"><h3 id="grade">Slope</h3>
+<p>The game gives the slope as a percentage G (metres climbed per 100 metres travelled). First turn it into an angle:</p>
+<div class="formula">θ = arctan(G / 100)</div>
+<p>The weight of you and your bike, m·g, points straight down. Split it into a part along the slope and a part pressing on the road: the part along the slope, m·g·sin θ, is the climbing resistance. Downhill, θ is negative and this part pushes you forward.</p>
+<p>Example: with 78 kg in total on a 5% climb at 15 km/h, climbing resistance alone is 38.2 N, or about 160 W.</p>
+<p>The slope is sent to the trainer in steps of 0.01%, within ±200%.</p>
+<h3 id="rolling">Road surface</h3>
+<p>A rolling tyre deforms and loses energy, in proportion to the force pressing on the road:</p>
+<div class="formula">F<sub>roll</sub> = C<sub>rr</sub> · m · g · cos θ</div>
+<p>The game tells us which surface you are on, and the Bridge chooses C<sub>rr</sub> to match: lowest on asphalt (about 0.003 to 0.005), highest on cobbles and gravel (up to 0.04). That is why the cobbles of Paris-Roubaix are clearly heavier at the same speed.</p>
+<h4 id="above-the-fe-c-limit">Above the FE-C limit</h4>
+<p>The C<sub>rr</sub> field in FE-C can send at most 0.0127. Above that, the Bridge does not simply cut it off. It turns the extra resistance into a little extra slope, so the total stays the same:</p>
+<div class="formula">sin θ′ + C′<sub>rr</sub>·cos θ′ = sin θ + C<sub>rr</sub>·cos θ　(C′<sub>rr</sub> = 0.0127)</div>
+<p>The left side can be written as √(1 + C′<sub>rr</sub>²) · sin(θ′ + arctan C′<sub>rr</sub>), so:</p>
+<div class="formula">θ′ = arcsin[ (sin θ + C<sub>rr</sub>·cos θ) / √(1 + C′<sub>rr</sub>²) ] − arctan C′<sub>rr</sub></div>
+<p>Example: flat cobbles with C<sub>rr</sub> = 0.03 are sent as C′<sub>rr</sub> = 0.0127 plus a slope of 1.73%. The total resistance at the trainer is the same as before.</p>
+<p>Slope and road surface are the first two parts of the <a href="physics.html#formula">full formula</a>. For the third, air resistance, see <a href="physics.html#wind-draft">How do wind and drafting change the resistance?</a> Mountain stages and the one-day races with the most cobbles are on the <a href="routes.html">Routes page</a>.</p>
+</div></article><article class="chapter" id="wind-draft"><header class="chapter__head"><span class="chapter__km">KM 20</span><h2>How do wind and drafting change the resistance?</h2><p class="chapter__lede">On flat roads, most of your effort goes into the air. Where the wind comes from and who you sit behind decide how many more watts you need.</p></header><aside class="points" aria-label="Key points"><h3>Key points</h3><ol><li>Only the headwind part W·cos α is sent to the trainer; crosswind shows up through drafting.</li><li>Air resistance grows with the square of speed. Twice the speed takes about eight times the power.</li><li>At 36 km/h on the flat, sitting in the bunch can take you from about 286 W down to about 171 W.</li></ol></aside><div class="prose"><div class="callout warn"><span class="title">The real effect depends on your trainer</span>
+<p>This page explains what the Bridge sends and what the standard formula gives. Some trainers do not change their resistance with wind and drafting: on our ThinkRider X703 over ANT+, we could not see a difference.</p>
+</div>
+<h3 id="wind-angle">Wind angle</h3>
+<p>On some parts of a route, the game sets a wind speed W and a direction. What matters to you is the angle α between the direction the wind comes from and the direction you ride (α = 0° is a pure headwind). The Bridge uses the direction of the road at that moment to split the wind into two parts:</p>
+<div class="formula">w = W · cos α　　w<sub>side</sub> = W · sin α</div>
+<p><svg viewBox="0 0 400 200" role="img" aria-label="The angle α between the wind and the road" style="max-width:400px;width:100%"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs><line x1="30" y1="150" x2="330" y2="150" stroke="#9ca3af" stroke-width="10" stroke-linecap="round" opacity=".4"/><line x1="60" y1="150" x2="300" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/><text x="230" y="176" font-size="13" fill="currentColor">riding direction</text><line x1="250" y1="40" x2="170" y2="140" stroke="#ea580c" stroke-width="2.5" marker-end="url(#ao)"/><text x="256" y="44" font-size="13" fill="#ea580c">wind W</text><line x1="170" y1="140" x2="250" y2="140" stroke="#ea580c" stroke-dasharray="4 4"/><text x="258" y="145" font-size="12" fill="#ea580c">headwind W·cos α</text><line x1="250" y1="40" x2="250" y2="140" stroke="#9ca3af" stroke-dasharray="4 4"/><text x="258" y="95" font-size="12" fill="currentColor">crosswind W·sin α</text><text x="196" y="112" font-size="14" fill="currentColor">α</text></svg></p>
+<p>The headwind part w is added to your speed, and together they set the <a href="#aero">air resistance</a>. We calculate the crosswind part too, but the trainer protocols have no field for it, so it is not sent. Its effect shows up through <a href="#drafting">drafting</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Wind speed W</th>
+<th>Angle α</th>
+<th>w sent to the trainer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 km/h</td>
+<td>0° (pure headwind)</td>
+<td>+20 km/h</td>
+</tr>
+<tr>
+<td>20 km/h</td>
+<td>60°</td>
+<td>+10 km/h</td>
+</tr>
+<tr>
+<td>20 km/h</td>
+<td>90° (pure crosswind)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>20 km/h</td>
+<td>180° (pure tailwind)</td>
+<td>−20 km/h</td>
+</tr>
+</tbody>
+</table>
+<p>Headwind is sent in steps of 1 km/h, within ±127 km/h.</p>
+<h3 id="aero">Air resistance</h3>
+<div class="formula">F<sub>aero</sub> = ½ · K · (v + w)² · D</div>
+<p>K is the air resistance coefficient: frontal area × drag coefficient × air density. The Bridge sends the standard value of the FE-C protocol, K = 0.51 kg/m, roughly a typical rider with hands on the tops. (v + w) is the speed of the air you actually ride into.</p>
+<p>Because of the square, twice the speed means four times the air resistance; multiplied by speed again, that is eight times the power. This is why going faster on the flat gets harder and harder.</p>
+<h3 id="drafting">Drafting</h3>
+<p>Behind other riders, the air has already been pushed aside, so you meet less resistance. From your position relative to the riders around you, the game gives a “shelter” value p from 0 to 1: 0 is fully exposed (for example, alone at the front), and 1 is deep inside the bunch.</p>
+<p>The distance to the rider ahead, and how far you sit to the left or right of them relative to the wind, both change p. So in a crosswind, sitting directly behind does not always help; you need to sit diagonally behind on the sheltered side, just like an echelon in a real race.</p>
+<p>The Bridge turns p into the drafting factor D for the trainer:</p>
+<div class="formula">D = c(p) / c(0)</div>
+<p>c(p) is the drag coefficient at shelter p, and c(0) is the value when fully exposed. Alone at the front, D = 1; inside the bunch D gets smaller, and air resistance shrinks with it. Example: at 36 km/h on the flat, with D falling from 1 to 0.55, the power you need falls from about 286 W to about 171 W.</p>
+<h3 id="examples">Worked examples</h3>
+<p>With 78 kg in total, asphalt at C<sub>rr</sub> = 0.004 and K = 0.51 kg/m, the <a href="physics.html#formula">full formula</a> gives:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Climbing</th>
+<th>Rolling</th>
+<th>Air</th>
+<th>Power needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flat, 36 km/h, alone at the front</td>
+<td>0 N</td>
+<td>3.1 N</td>
+<td>25.5 N</td>
+<td>about 286 W</td>
+</tr>
+<tr>
+<td>Flat, 36 km/h, in the bunch (D = 0.55)</td>
+<td>0 N</td>
+<td>3.1 N</td>
+<td>14.0 N</td>
+<td>about 171 W</td>
+</tr>
+<tr>
+<td>Flat, 36 km/h, into a 20 km/h headwind</td>
+<td>0 N</td>
+<td>3.1 N</td>
+<td>61.7 N</td>
+<td>about 648 W</td>
+</tr>
+<tr>
+<td>5% climb, 15 km/h</td>
+<td>38.2 N</td>
+<td>3.1 N</td>
+<td>4.4 N</td>
+<td>about 190 W</td>
+</tr>
+<tr>
+<td>8% climb, 12 km/h</td>
+<td>61.0 N</td>
+<td>3.1 N</td>
+<td>2.8 N</td>
+<td>about 223 W</td>
+</tr>
+</tbody>
+</table>
+<p>On the flat, air is most of the resistance, so drafting and wind direction matter most. On a climb, gravity is most of it, so weight matters most.</p>
+<p>All of these are in the <a href="physics.html#formula">full sim road formula</a>; the last two rows are <a href="physics.html#grade">climbs</a>. If you cannot keep up with the bunch, lower the <a href="start.html#ai-difficulty">AI difficulty</a>.</p>
+</div></article></div><nav class="stage-pager" aria-label="Previous and next stage"><a class="prev" href="outputs.html"><small>← Previous · STAGE 03</small><span>Your rides</span></a><a class="next" href="help.html"><small>Next · STAGE 05 →</small><span>Help</span></a></nav></main><footer class="race-foot"><div class="race-foot__inner"><div class="race-foot__brand"><span class="brand__mark" aria-hidden="true"></span><div><b>GRANDTOUR<i>BRIDGE</i></b><br><span>Smart trainer integration for cycling games</span></div></div><nav class="race-foot__nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="start.html">Get started</a><a href="routes.html">Routes</a><a href="outputs.html">Your rides</a><a href="physics.html">Physics</a><a href="help.html">Help</a><a href="open-source.html">Open source</a><a href="report.html">Report</a><a href="legal.html">Legal</a></nav><p class="race-foot__note">GrandTourBridge is an independent project by runlab.lol: a free, unofficial smart trainer integration for the game Tour de France 2025. It is not connected with, endorsed by or sponsored by the game’s developer, its publisher or A.S.O. The Bridge does not connect to the internet and uploads nothing.</p></div></footer><dialog class="zoom" aria-label="Enlarged picture"><button type="button" class="zoom__close">Close ✕</button><div class="zoom__pane"><img alt=""></div></dialog><script>
+  (() => {
+    // Menu button (narrow screens): Enter/Space open it, Esc closes it and gives the focus back.
+    const button = document.getElementById('nav-toggle'), nav = document.getElementById('race-nav');
+    const set = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (open) nav.style.setProperty('--room', `${innerHeight - Math.ceil(document.querySelector('.race-bar__inner .brand').getBoundingClientRect().bottom) - 28}px`);
+    };
+    button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { set(false); button.focus(); } });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('resize', () => { if (button.getAttribute('aria-expanded') === 'true') set(true); });
+    // Teaching pictures open larger, in their own scrolling pane.
+    const box = document.querySelector('dialog.zoom'), big = box.querySelector('img');
+    document.querySelectorAll('figure.gui:not(.app-entry) > img').forEach((img) => {
+      const open = document.createElement('button');
+      open.type = 'button'; open.className = 'zoom__open'; open.setAttribute('aria-label', `Enlarge picture: ${img.alt}`);
+      img.replaceWith(open); open.append(img);
+      const hint = document.createElement('span'); hint.className = 'zoom__hint'; hint.textContent = 'Click to enlarge'; hint.setAttribute('aria-hidden', 'true'); open.append(hint);
+      open.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; big.style.setProperty('--w', `${img.getAttribute('width')}px`); box.showModal(); });
+    });
+    box.addEventListener('click', (e) => { if (e.target !== big) box.close(); });
+  })();
+</script></body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>物理｜GrandTourBridge</title><meta name="description" content="sim road 的總公式、坡度、路面、風和跟車"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/tdf.css"></head><body class="page-physics"><a class="skip" href="#content">跳到內容</a><header class="race-bar"><div class="race-bar__inner"><a class="brand" href="index.html" aria-label="GrandTourBridge 首頁"><span class="brand__mark" aria-hidden="true"></span><span class="brand__text">GRANDTOUR<b>BRIDGE</b></span></a><button type="button" class="nav-toggle__btn" id="nav-toggle" aria-label="網站選單" aria-expanded="false" aria-controls="race-nav"><span></span><span></span><span></span></button><nav class="race-nav" id="race-nav" aria-label="網站導覽"><a href="index.html">首頁</a><a href="start.html"><span class="race-nav__no">01</span>開始騎</a><a href="routes.html"><span class="race-nav__no">02</span>路線</a><a href="outputs.html"><span class="race-nav__no">03</span>騎乘紀錄</a><a href="physics.html" aria-current="page"><span class="race-nav__no">04</span>物理</a><a href="help.html"><span class="race-nav__no">05</span>疑難排解</a><a href="open-source.html"><span class="race-nav__no">06</span>開源與測試</a><a href="report.html"><span class="race-nav__no">07</span>回報問題</a><a href="legal.html"><span class="race-nav__no">08</span>聲明</a><a class="race-nav__lang" href="en/physics.html" lang="en" hreflang="en">English</a></nav></div><div class="race-bar__stripe" aria-hidden="true"></div></header><main id="content"><section class="stage-head stage-head--dots"><div class="stage-head__inner"><div class="stage-head__no"><small>STAGE</small>04</div><div><p class="stage-head__kicker">物理</p><h1>阻力從哪裡來</h1><p class="stage-head__sub">sim road 的總公式、坡度、路面、風和跟車</p></div></div><div class="stage-head__real"><figure class="hero-stage hero-stage--head" aria-label="Stage 16 剖面：Montpellier › Mont Ventoux"><div class="hero-stage__plot"><svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,124.4 L5.0,124.6 L10.0,124.5 L15.0,124.1 L20.0,123.7 L25.0,124.0 L30.0,124.1 L35.0,123.8 L40.0,123.8 L45.0,123.8 L50.0,123.6 L55.0,123.7 L60.0,123.4 L65.0,123.2 L70.0,122.8 L75.0,122.4 L80.0,121.9 L85.0,121.4 L90.0,121.1 L95.0,120.9 L100.0,121.2 L105.0,120.8 L110.0,120.6 L115.0,121.2 L120.0,121.7 L125.0,121.7 L130.0,121.5 L135.0,121.5 L140.0,121.5 L145.0,121.8 L150.0,122.1 L155.0,122.3 L160.0,121.7 L165.0,121.5 L170.0,121.1 L175.0,120.6 L180.0,120.4 L185.0,121.4 L190.0,121.2 L195.0,121.7 L200.0,122.9 L205.0,123.8 L210.0,124.0 L215.0,123.6 L220.0,122.6 L225.0,123.5 L230.0,124.9 L235.0,124.2 L240.0,122.8 L245.0,122.4 L250.0,121.6 L255.0,121.1 L260.0,120.7 L265.0,120.6 L270.0,121.1 L275.0,121.4 L280.0,121.0 L285.0,121.4 L290.0,121.2 L295.0,121.7 L300.0,122.3 L305.0,122.1 L310.0,122.4 L315.0,122.6 L320.0,122.0 L325.0,121.9 L330.0,122.0 L335.0,122.3 L340.0,122.8 L345.0,122.8 L350.0,123.4 L355.0,123.9 L360.0,123.9 L365.0,124.0 L370.0,123.9 L375.0,123.6 L380.0,123.6 L385.0,123.6 L390.0,123.8 L395.0,123.7 L400.0,123.4 L405.0,123.2 L410.0,122.9 L415.0,122.9 L420.0,122.9 L425.0,123.0 L430.0,123.4 L435.0,123.4 L440.0,122.6 L445.0,121.9 L450.0,121.3 L455.0,121.6 L460.0,122.2 L465.0,123.3 L470.0,123.7 L475.0,123.7 L480.0,122.3 L485.0,121.7 L490.0,121.9 L495.0,122.4 L500.0,122.9 L505.0,123.4 L510.0,122.8 L515.0,122.7 L520.0,122.7 L525.0,122.8 L530.0,122.3 L535.0,121.2 L540.0,121.1 L545.0,119.6 L550.0,118.3 L555.0,118.3 L560.0,118.6 L565.0,118.6 L570.0,118.7 L575.0,119.0 L580.0,119.4 L585.0,118.9 L590.0,118.3 L595.0,117.6 L600.0,117.3 L605.0,118.1 L610.0,119.5 L615.0,121.3 L620.0,122.6 L625.0,123.4 L630.0,123.2 L635.0,123.6 L640.0,123.4 L645.0,123.4 L650.0,123.3 L655.0,123.2 L660.0,123.1 L665.0,122.9 L670.0,122.5 L675.0,122.0 L680.0,121.3 L685.0,121.6 L690.0,122.9 L695.0,123.9 L700.0,124.3 L705.0,124.8 L710.0,124.6 L715.0,125.1 L720.0,125.6 L725.0,125.7 L730.0,126.0 L735.0,125.8 L740.0,126.0 L745.0,125.8 L750.0,125.9 L755.0,126.0 L760.0,125.9 L765.0,126.0 L770.0,125.9 L775.0,125.9 L780.0,125.7 L785.0,125.2 L790.0,124.9 L795.0,124.1 L800.0,124.3 L805.0,124.1 L810.0,123.0 L815.0,123.3 L820.0,124.8 L825.0,125.2 L830.0,125.7 L835.0,125.7 L840.0,125.4 L845.0,124.9 L850.0,124.8 L855.0,125.2 L860.0,125.3 L865.0,125.1 L870.0,124.9 L875.0,124.7 L880.0,124.9 L885.0,125.0 L890.0,125.1 L895.0,125.2 L900.0,125.4 L905.0,125.7 L910.0,125.7 L915.0,125.8 L920.0,125.5 L925.0,125.3 L930.0,125.2 L935.0,125.1 L940.0,124.9 L945.0,124.4 L950.0,124.3 L955.0,124.0 L960.0,123.7 L965.0,123.3 L970.0,122.6 L975.0,121.4 L980.0,121.1 L985.0,120.5 L990.0,119.7 L995.0,119.1 L1000.0,119.4 L1005.0,118.9 L1010.0,118.6 L1015.0,118.3 L1020.0,118.0 L1025.0,117.3 L1030.0,116.7 L1035.0,116.0 L1040.0,115.2 L1045.0,115.0 L1050.0,114.3 L1055.0,113.8 L1060.0,112.7 L1065.0,111.6 L1070.0,110.6 L1075.0,109.1 L1080.0,107.3 L1085.0,105.6 L1090.0,103.7 L1095.0,101.4 L1100.0,98.5 L1105.0,95.6 L1110.0,92.2 L1115.0,88.7 L1120.0,85.7 L1125.0,82.8 L1130.0,80.2 L1135.0,77.6 L1140.0,74.8 L1145.0,72.1 L1150.0,69.2 L1155.0,67.4 L1160.0,65.7 L1165.0,64.1 L1170.0,62.0 L1175.0,59.5 L1180.0,56.8 L1185.0,54.3 L1190.0,51.5 L1195.0,48.3 L1200.0,46.0 L1200,150 L0,150 Z" class="area"></path><path d="M0.0,124.4 L5.0,124.6 L10.0,124.5 L15.0,124.1 L20.0,123.7 L25.0,124.0 L30.0,124.1 L35.0,123.8 L40.0,123.8 L45.0,123.8 L50.0,123.6 L55.0,123.7 L60.0,123.4 L65.0,123.2 L70.0,122.8 L75.0,122.4 L80.0,121.9 L85.0,121.4 L90.0,121.1 L95.0,120.9 L100.0,121.2 L105.0,120.8 L110.0,120.6 L115.0,121.2 L120.0,121.7 L125.0,121.7 L130.0,121.5 L135.0,121.5 L140.0,121.5 L145.0,121.8 L150.0,122.1 L155.0,122.3 L160.0,121.7 L165.0,121.5 L170.0,121.1 L175.0,120.6 L180.0,120.4 L185.0,121.4 L190.0,121.2 L195.0,121.7 L200.0,122.9 L205.0,123.8 L210.0,124.0 L215.0,123.6 L220.0,122.6 L225.0,123.5 L230.0,124.9 L235.0,124.2 L240.0,122.8 L245.0,122.4 L250.0,121.6 L255.0,121.1 L260.0,120.7 L265.0,120.6 L270.0,121.1 L275.0,121.4 L280.0,121.0 L285.0,121.4 L290.0,121.2 L295.0,121.7 L300.0,122.3 L305.0,122.1 L310.0,122.4 L315.0,122.6 L320.0,122.0 L325.0,121.9 L330.0,122.0 L335.0,122.3 L340.0,122.8 L345.0,122.8 L350.0,123.4 L355.0,123.9 L360.0,123.9 L365.0,124.0 L370.0,123.9 L375.0,123.6 L380.0,123.6 L385.0,123.6 L390.0,123.8 L395.0,123.7 L400.0,123.4 L405.0,123.2 L410.0,122.9 L415.0,122.9 L420.0,122.9 L425.0,123.0 L430.0,123.4 L435.0,123.4 L440.0,122.6 L445.0,121.9 L450.0,121.3 L455.0,121.6 L460.0,122.2 L465.0,123.3 L470.0,123.7 L475.0,123.7 L480.0,122.3 L485.0,121.7 L490.0,121.9 L495.0,122.4 L500.0,122.9 L505.0,123.4 L510.0,122.8 L515.0,122.7 L520.0,122.7 L525.0,122.8 L530.0,122.3 L535.0,121.2 L540.0,121.1 L545.0,119.6 L550.0,118.3 L555.0,118.3 L560.0,118.6 L565.0,118.6 L570.0,118.7 L575.0,119.0 L580.0,119.4 L585.0,118.9 L590.0,118.3 L595.0,117.6 L600.0,117.3 L605.0,118.1 L610.0,119.5 L615.0,121.3 L620.0,122.6 L625.0,123.4 L630.0,123.2 L635.0,123.6 L640.0,123.4 L645.0,123.4 L650.0,123.3 L655.0,123.2 L660.0,123.1 L665.0,122.9 L670.0,122.5 L675.0,122.0 L680.0,121.3 L685.0,121.6 L690.0,122.9 L695.0,123.9 L700.0,124.3 L705.0,124.8 L710.0,124.6 L715.0,125.1 L720.0,125.6 L725.0,125.7 L730.0,126.0 L735.0,125.8 L740.0,126.0 L745.0,125.8 L750.0,125.9 L755.0,126.0 L760.0,125.9 L765.0,126.0 L770.0,125.9 L775.0,125.9 L780.0,125.7 L785.0,125.2 L790.0,124.9 L795.0,124.1 L800.0,124.3 L805.0,124.1 L810.0,123.0 L815.0,123.3 L820.0,124.8 L825.0,125.2 L830.0,125.7 L835.0,125.7 L840.0,125.4 L845.0,124.9 L850.0,124.8 L855.0,125.2 L860.0,125.3 L865.0,125.1 L870.0,124.9 L875.0,124.7 L880.0,124.9 L885.0,125.0 L890.0,125.1 L895.0,125.2 L900.0,125.4 L905.0,125.7 L910.0,125.7 L915.0,125.8 L920.0,125.5 L925.0,125.3 L930.0,125.2 L935.0,125.1 L940.0,124.9 L945.0,124.4 L950.0,124.3 L955.0,124.0 L960.0,123.7 L965.0,123.3 L970.0,122.6 L975.0,121.4 L980.0,121.1 L985.0,120.5 L990.0,119.7 L995.0,119.1 L1000.0,119.4 L1005.0,118.9 L1010.0,118.6 L1015.0,118.3 L1020.0,118.0 L1025.0,117.3 L1030.0,116.7 L1035.0,116.0 L1040.0,115.2 L1045.0,115.0 L1050.0,114.3 L1055.0,113.8 L1060.0,112.7 L1065.0,111.6 L1070.0,110.6 L1075.0,109.1 L1080.0,107.3 L1085.0,105.6 L1090.0,103.7 L1095.0,101.4 L1100.0,98.5 L1105.0,95.6 L1110.0,92.2 L1115.0,88.7 L1120.0,85.7 L1125.0,82.8 L1130.0,80.2 L1135.0,77.6 L1140.0,74.8 L1145.0,72.1 L1150.0,69.2 L1155.0,67.4 L1160.0,65.7 L1165.0,64.1 L1170.0,62.0 L1175.0,59.5 L1180.0,56.8 L1185.0,54.3 L1190.0,51.5 L1195.0,48.3 L1200.0,46.0" class="line"></path></svg><span class="hero-stage__mark hero-stage__mark--start" style="left:0%;top:82.94979599077523%"><i></i><em>Montpellier</em></span><span class="hero-stage__mark hero-stage__mark--finish" style="left:100%;top:30.666666666666664%"><i></i><em>Mont Ventoux</em></span></div></figure></div></section><nav class="roadbook" aria-label="本頁章節"><span class="roadbook__label">本站途經</span><ol><li><a href="#sim-road"><span>KM 00</span>sim road 怎麼把路況變成阻力？</a></li><li><a href="#grade-rolling"><span>KM 10</span>坡度和路面怎麼影響阻力？</a></li><li><a href="#wind-draft"><span>KM 20</span>風和跟車怎麼影響阻力？</a></li></ol></nav><div class="chapters"><article class="chapter" id="sim-road"><header class="chapter__head"><span class="chapter__km">KM 00</span><h2>sim road 怎麼把路況變成阻力？</h2><p class="chapter__lede">Bridge 不直接設定阻力值。它把坡度、路面、風和跟車告訴訓練台，由訓練台像戶外騎車一樣自己算出阻力。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>不用設定：在 <strong>POWER SOURCE</strong> 選好智慧訓練台，阻力就會自動跟著遊戲裡的路況。</li><li>阻力 = 爬坡 + 滾動 + 風阻，每一項都對應一個送出的欄位。</li><li>sim road 已在 ThinkRider X703 實機上騎過，ANT+ 和藍牙都可以用。</li></ol></aside><div class="prose"><h3 id="什麼是-sim-road">什麼是 sim road</h3>
+<div class="callout warn"><span class="title">測試範圍</span>
+<p>sim road 在真實的 ThinkRider X703 上騎過，ANT+ 和藍牙都騎過。不同廠牌的訓練台，阻力的感覺可能不同。</p>
+</div>
+<p>在配對頁的 <strong>POWER SOURCE</strong> 選好你的智慧訓練台，<strong>RESISTANCE</strong> 就會自動使用同一台，騎乘開始時 sim road 也跟著開始，沒有另外的模式要切換。如果選的是功率計，或不能接收阻力指令的訓練台，就沒有 sim road，遊戲只使用你的瓦數。</p>
+<p>騎乘時，Bridge 會把遊戲裡的路況送給訓練台，由訓練台自己算出阻力：爬坡變重、石板路變沉、逆風難騎、躲在集團裡變輕。完整的原理和公式在<a href="#formula">物理</a>。</p>
+<p><strong>覺得坡度太輕或太重？</strong> 在騎乘設定或暫停選單調整 <strong>SLOPE FEEL</strong>，範圍 50% 到 200%。100% 就是遊戲裡原本的坡度。它只改變訓練台，同樣瓦數下不會直接改變遊戲裡的車速；高於 100% 時只加重上坡，送出的坡度最多 20%。</p>
+<p>實際給多少阻力由訓練台決定。我們的 X703 在 100% 時，大約給出計算值的六到七成（最近一次騎乘量到約 68%，依訓練台自己回報的功率和速度推算）。覺得坡度不夠有感，把 <strong>SLOPE FEEL</strong> 往上調就好。用 ANT+ 騎乘時，我們看不出風和跟車改變了阻力。</p>
+<p><strong>別擔心會跟不上集團</strong>，你可以調整 <a href="start.html#ai-difficulty">AI DIFFICULTY</a>，讓對手配合你的程度。它只改變對手的出力，不會改變你踩踏的輕重。</p>
+<p>在你還沒存體重時，sim road 以體重 70 kg、單車 8 kg 計算。</p>
+<h3 id="formula">總公式</h3>
+<p>使用 sim road 時，Bridge 不直接設定阻力值。它把遊戲裡的路況告訴你的智慧訓練台，由訓練台像戶外騎車一樣自己算出阻力。這是智慧訓練台的標準做法，FE-C 與 FTMS 都有這個「模擬模式」。</p>
+<h4 id="總公式">總公式</h4>
+<p>騎車時，你的功率花在推動三種阻力；力乘上速度就是功率：</p>
+<div class="formula">P = v · [ m·g·sin θ + C<sub>rr</sub>·m·g·cos θ + ½·K·(v + w)²·D ]</div>
+<table>
+<thead>
+<tr>
+<th>符號</th>
+<th>意思</th>
+<th>單位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>你要踩出的功率</td>
+<td>W</td>
+</tr>
+<tr>
+<td>v</td>
+<td>車速</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>m</td>
+<td>總重量 = 體重 + 單車重量</td>
+<td>kg</td>
+</tr>
+<tr>
+<td>g</td>
+<td>重力加速度，9.81</td>
+<td>m/s²</td>
+</tr>
+<tr>
+<td>θ</td>
+<td>道路傾斜角</td>
+<td>弧度</td>
+</tr>
+<tr>
+<td>C<sub>rr</sub></td>
+<td>滾動阻力係數，由路面決定</td>
+<td>—</td>
+</tr>
+<tr>
+<td>K</td>
+<td>空氣阻力係數</td>
+<td>kg/m</td>
+</tr>
+<tr>
+<td>w</td>
+<td>迎面風速（逆風正、順風負）</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td>D</td>
+<td>破風係數，1 = 完全迎風</td>
+<td>0 到 1</td>
+</tr>
+</tbody>
+</table>
+<p>中括號裡依序是爬坡阻力、滾動阻力和風阻。每一項都對應 Bridge 實際送給訓練台的一個欄位，依序讀下去：</p>
+<ul>
+<li><strong><a href="physics.html#grade">坡度</a></strong>：重力沿斜坡的分量</li>
+<li><strong><a href="physics.html#rolling">路面</a></strong>：滾動阻力與 FE-C 上限的折算</li>
+<li><strong><a href="physics.html#wind-angle">風的角度</a></strong>：迎面分量與側風</li>
+<li><strong><a href="physics.html#aero">風阻</a></strong>：和速度平方成正比</li>
+<li><strong><a href="physics.html#drafting">跟車破風</a></strong>：你在集團裡的位置</li>
+<li><strong><a href="physics.html#examples">三個例子</a></strong>：全部加起來算一次</li>
+<li><strong><a href="#what-we-send">Bridge 實際送了什麼</a></strong>：FE-C 與 FTMS 欄位</li>
+<li><strong><a href="#game-speed">遊戲裡的速度</a></strong>：以及我們不公開的部分</li>
+</ul>
+<h3 id="what-we-send">Bridge 實際送了什麼</h3>
+<p>Bridge 不直接設定阻力值，而是把路況送給訓練台，由訓練台用它量到的飛輪速度算出阻力。不同品牌細節的實作可能不同，所以手感會有些差異。</p>
+<table>
+<thead>
+<tr>
+<th>欄位</th>
+<th>FE-C</th>
+<th>FTMS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>坡度</td>
+<td>精度 0.01%，範圍 ±200%</td>
+<td>有</td>
+</tr>
+<tr>
+<td>滾動阻力 C<sub>rr</sub></td>
+<td>精度 0.00005，最大 0.0127，超過的部分折成坡度</td>
+<td>有</td>
+</tr>
+<tr>
+<td>迎面風 w</td>
+<td>精度 1 km/h，範圍 ±127 km/h</td>
+<td>有</td>
+</tr>
+<tr>
+<td>破風係數 D</td>
+<td>精度 0.01</td>
+<td>協定沒有這個欄位，併入空氣阻力係數</td>
+</tr>
+<tr>
+<td>空氣阻力係數 K</td>
+<td>0.51 kg/m</td>
+<td>有（已乘上 D）</td>
+</tr>
+<tr>
+<td>體重、車重</td>
+<td>取自 PERSONAL PROFILE（未存時 70 kg、8 kg）</td>
+<td>協定不傳</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>只有在真的比賽中、且每一個數值都有效時才送；終點後、選單中、資料中斷時停止送出。</li>
+<li>超出範圍的數值不會亂送；每一筆送出的指令都有記錄。</li>
+</ul>
+<h3 id="game-speed">遊戲裡的速度是誰算的</h3>
+<p>遊戲畫面裡車手的速度，由遊戲用你的瓦數和它自己的物理算出來。存入身高體重後，你的身材也會影響速度。計時賽和沒有參考車手的單日賽不使用身體資料。</p>
+<p>路面類型、風和受遮蔽程度由遊戲提供。它們在遊戲內部怎麼產生，以及遊戲自己的速度模型，屬於遊戲製作者的內容；我們不公開這些研究，只公開 Bridge 自己做的換算。</p>
+<p>各項阻力的推導分成兩篇：<a href="physics.html#grade-rolling">坡度和路面</a>、<a href="physics.html#wind-draft">風和跟車</a>。sim road 換算的原始碼屬於<a href="open-source.html#open-modules">開放的部分</a>，目前的驗證進度見<a href="open-source.html#testing">我們怎麼測試</a>。</p>
+</div></article><article class="chapter" id="grade-rolling"><header class="chapter__head"><span class="chapter__km">KM 10</span><h2>坡度和路面怎麼影響阻力？</h2><p class="chapter__lede">坡度決定重力往後拉你多少，路面決定輪胎滾動時損耗多少。兩者都和總重量成正比。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>爬坡阻力 = m·g·sin θ，總重 78 kg 在 5% 坡、時速 15 公里約 160 W。</li><li>石板路的 C<sub>rr</sub> 可到 0.04，柏油路約 0.004。</li><li>FE-C 最多只能送 0.0127，多的部分 Bridge 折成一點額外坡度，總阻力不變。</li></ol></aside><div class="prose"><h3 id="grade">坡度</h3>
+<p>遊戲給的是坡度百分比 G（每前進 100 公尺爬升幾公尺）。先換成角度：</p>
+<div class="formula">θ = arctan(G / 100)</div>
+<p>你和單車的重量 m·g 垂直向下。拆成「沿著斜坡」和「垂直壓在路面」兩個方向：沿斜坡的 m·g·sin θ 就是爬坡阻力；下坡時 θ 為負，這一項變成幫你往前推。</p>
+<p>例：總重 78 kg、5% 坡、時速 15 公里，光是爬坡阻力就有 38.2 N，約 160 W。</p>
+<p>坡度送給訓練台的精度是 0.01%，範圍 ±200%。</p>
+<h3 id="rolling">路面</h3>
+<p>輪胎滾動時會變形、損耗能量，損耗和「壓在路面上的力」成正比：</p>
+<div class="formula">F<sub>roll</sub> = C<sub>rr</sub> · m · g · cos θ</div>
+<p>遊戲會告訴我們你騎在哪一種路面，Bridge 依路面類型決定 C<sub>rr</sub>：柏油路最小（約 0.003 到 0.005），石板路、碎石路最大（可到 0.04）。所以同樣速度下，Paris-Roubaix 的石板路明顯更沉。</p>
+<h4 id="超過-fe-c-上限時">超過 FE-C 上限時</h4>
+<p>FE-C 的 C<sub>rr</sub> 欄位最大只能送 0.0127。超過時 Bridge 不直接截掉，而是把多出來的阻力折算成一點額外坡度，讓總阻力不變：</p>
+<div class="formula">sin θ′ + C′<sub>rr</sub>·cos θ′ = sin θ + C<sub>rr</sub>·cos θ　（C′<sub>rr</sub> = 0.0127）</div>
+<p>左邊可寫成 √(1 + C′<sub>rr</sub>²) · sin(θ′ + arctan C′<sub>rr</sub>)，所以：</p>
+<div class="formula">θ′ = arcsin[ (sin θ + C<sub>rr</sub>·cos θ) / √(1 + C′<sub>rr</sub>²) ] − arctan C′<sub>rr</sub></div>
+<p>例：平路的石板路 C<sub>rr</sub> = 0.03，會送出 C′<sub>rr</sub> = 0.0127 加上 1.73% 的坡度，訓練台感受到的總阻力和原本一樣。</p>
+<p>坡度和路面是<a href="physics.html#formula">總公式</a>裡的前兩項；第三項風阻見<a href="physics.html#wind-draft">風和跟車怎麼影響阻力？</a>。山岳賽段和石板路最多的單日賽列在<a href="routes.html">路線</a>。</p>
+</div></article><article class="chapter" id="wind-draft"><header class="chapter__head"><span class="chapter__km">KM 20</span><h2>風和跟車怎麼影響阻力？</h2><p class="chapter__lede">平路上大部分的力氣都花在空氣上。風從哪個方向來、你躲在誰後面，決定你要多踩多少瓦。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>只有迎面分量 W·cos α 會送給訓練台，側風透過破風反映。</li><li>風阻和速度平方成正比，速度加倍，功率約變八倍。</li><li>平路時速 36 公里，躲進集團可以從約 286 W 降到約 171 W。</li></ol></aside><div class="prose"><div class="callout warn"><span class="title">實際效果取決於訓練台</span>
+<p>這一頁說明 Bridge 送出什麼，以及標準公式算出來的結果。有些訓練台不會照著風和跟車改變阻力：我們的 ThinkRider X703 用 ANT+ 騎乘時，就看不出差別。</p>
+</div>
+<h3 id="wind-angle">風的角度</h3>
+<p>遊戲在某些路段設定了風速 W 和風向。真正影響你的，是風迎面吹來的方向和你騎乘方向之間的夾角 α（α = 0° 是正逆風）。Bridge 用道路當下的方向，把風拆成兩個分量：</p>
+<div class="formula">w = W · cos α　　w<sub>側</sub> = W · sin α</div>
+<p><svg viewBox="0 0 400 200" role="img" aria-label="風向與道路方向的夾角 α" style="max-width:400px;width:100%"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs><line x1="30" y1="150" x2="330" y2="150" stroke="#9ca3af" stroke-width="10" stroke-linecap="round" opacity=".4"/><line x1="60" y1="150" x2="300" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/><text x="230" y="176" font-size="13" fill="currentColor">騎乘方向</text><line x1="250" y1="40" x2="170" y2="140" stroke="#ea580c" stroke-width="2.5" marker-end="url(#ao)"/><text x="256" y="44" font-size="13" fill="#ea580c">風 W</text><line x1="170" y1="140" x2="250" y2="140" stroke="#ea580c" stroke-dasharray="4 4"/><text x="258" y="145" font-size="12" fill="#ea580c">迎面 W·cos α</text><line x1="250" y1="40" x2="250" y2="140" stroke="#9ca3af" stroke-dasharray="4 4"/><text x="258" y="95" font-size="12" fill="currentColor">側風 W·sin α</text><text x="196" y="112" font-size="14" fill="currentColor">α</text></svg></p>
+<p>迎面分量 w 會加到你的車速上，一起決定<a href="#aero">風阻</a>。側風分量我們有算，但訓練台協定沒有側風欄位，所以不送；側風的影響會透過<a href="#drafting">跟車破風</a>反映出來。</p>
+<table>
+<thead>
+<tr>
+<th>風速 W</th>
+<th>夾角 α</th>
+<th>送給訓練台的 w</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 km/h</td>
+<td>0°（正逆風）</td>
+<td>+20 km/h</td>
+</tr>
+<tr>
+<td>20 km/h</td>
+<td>60°</td>
+<td>+10 km/h</td>
+</tr>
+<tr>
+<td>20 km/h</td>
+<td>90°（正側風）</td>
+<td>0</td>
+</tr>
+<tr>
+<td>20 km/h</td>
+<td>180°（正順風）</td>
+<td>−20 km/h</td>
+</tr>
+</tbody>
+</table>
+<p>迎面風送出的精度是 1 km/h，範圍 ±127 km/h。</p>
+<h3 id="aero">風阻</h3>
+<div class="formula">F<sub>aero</sub> = ½ · K · (v + w)² · D</div>
+<p>K 是空氣阻力係數，等於「正面面積 × 阻力係數 × 空氣密度」。Bridge 送出 FE-C 協定的標準值 K = 0.51 kg/m，大約是一般騎士的上把姿勢。(v + w) 是你實際迎著的空氣速度。</p>
+<p>因為是平方，速度加倍，風阻變四倍；再乘上速度，功率變八倍。這就是平路上越快越難再快的原因。</p>
+<h3 id="drafting">跟車破風</h3>
+<p>躲在其他車手後面，迎面的空氣已經被前面的人推開，你的風阻就變小。遊戲會依你和身邊車手的相對位置，給出 0 到 1 的「受遮蔽程度」p：0 是完全暴露（例如獨自領騎），1 是在集團深處。</p>
+<p>你和前面車手的距離、你相對於風向往左或往右錯開多少，都會改變 p。所以側風時，躲在正後方不一定有用，要躲在背風的斜後方，就像真實比賽裡的梯隊。</p>
+<p>Bridge 把 p 換算成訓練台用的破風係數 D：</p>
+<div class="formula">D = c(p) / c(0)</div>
+<p>c(p) 是受遮蔽程度 p 時的風阻係數，c(0) 是完全暴露時的值。獨自領騎時 D = 1；躲進集團後 D 變小，風阻等比例變小。例：平路時速 36 公里，D 從 1 降到 0.55，需要的功率從約 286 W 降到約 171 W。</p>
+<h3 id="examples">三個例子</h3>
+<p>總重 78 kg、柏油路 C<sub>rr</sub> = 0.004、K = 0.51 kg/m，用<a href="physics.html#formula">總公式</a>計算：</p>
+<table>
+<thead>
+<tr>
+<th>情境</th>
+<th>爬坡</th>
+<th>滾動</th>
+<th>風阻</th>
+<th>需要的功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平路 36 km/h，獨自領騎</td>
+<td>0 N</td>
+<td>3.1 N</td>
+<td>25.5 N</td>
+<td>約 286 W</td>
+</tr>
+<tr>
+<td>平路 36 km/h，躲在集團（D = 0.55）</td>
+<td>0 N</td>
+<td>3.1 N</td>
+<td>14.0 N</td>
+<td>約 171 W</td>
+</tr>
+<tr>
+<td>平路 36 km/h，20 km/h 正逆風</td>
+<td>0 N</td>
+<td>3.1 N</td>
+<td>61.7 N</td>
+<td>約 648 W</td>
+</tr>
+<tr>
+<td>5% 坡 15 km/h</td>
+<td>38.2 N</td>
+<td>3.1 N</td>
+<td>4.4 N</td>
+<td>約 190 W</td>
+</tr>
+<tr>
+<td>8% 坡 12 km/h</td>
+<td>61.0 N</td>
+<td>3.1 N</td>
+<td>2.8 N</td>
+<td>約 223 W</td>
+</tr>
+</tbody>
+</table>
+<p>平路時風阻佔大半，所以跟車和風向最重要；爬坡時重力佔大半，所以體重最重要。</p>
+<p>這幾項都在 <a href="physics.html#formula">sim road 的總公式</a>裡；例子的最後兩列是<a href="physics.html#grade">爬坡</a>的情況。集團跟不上的時候，可以調低 <a href="start.html#ai-difficulty">AI 難度</a>。</p>
+</div></article></div><nav class="stage-pager" aria-label="上一站與下一站"><a class="prev" href="outputs.html"><small>← 上一站 · STAGE 03</small><span>騎乘紀錄</span></a><a class="next" href="help.html"><small>下一站 · STAGE 05 →</small><span>疑難排解</span></a></nav></main><footer class="race-foot"><div class="race-foot__inner"><div class="race-foot__brand"><span class="brand__mark" aria-hidden="true"></span><div><b>GRANDTOUR<i>BRIDGE</i></b><br><span>把智慧訓練台接上自行車遊戲</span></div></div><nav class="race-foot__nav" aria-label="頁尾導覽"><a href="index.html">首頁</a><a href="start.html">開始騎</a><a href="routes.html">路線</a><a href="outputs.html">騎乘紀錄</a><a href="physics.html">物理</a><a href="help.html">疑難排解</a><a href="open-source.html">開源與測試</a><a href="report.html">回報問題</a><a href="legal.html">聲明</a></nav><p class="race-foot__note">GrandTourBridge 是 runlab.lol 的獨立專案：為《環法自行車賽 2025》遊戲製作的免費、非官方智慧訓練台整合，與遊戲開發商、發行商及 A.S.O. 無關，也未獲其認可或贊助。Bridge 不連網、不上傳任何資料。</p></div></footer><dialog class="zoom" aria-label="放大圖片"><button type="button" class="zoom__close">關閉 ✕</button><div class="zoom__pane"><img alt=""></div></dialog><script>
+  (() => {
+    // Menu button (narrow screens): Enter/Space open it, Esc closes it and gives the focus back.
+    const button = document.getElementById('nav-toggle'), nav = document.getElementById('race-nav');
+    const set = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (open) nav.style.setProperty('--room', `${innerHeight - Math.ceil(document.querySelector('.race-bar__inner .brand').getBoundingClientRect().bottom) - 28}px`);
+    };
+    button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { set(false); button.focus(); } });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('resize', () => { if (button.getAttribute('aria-expanded') === 'true') set(true); });
+    // Teaching pictures open larger, in their own scrolling pane.
+    const box = document.querySelector('dialog.zoom'), big = box.querySelector('img');
+    document.querySelectorAll('figure.gui:not(.app-entry) > img').forEach((img) => {
+      const open = document.createElement('button');
+      open.type = 'button'; open.className = 'zoom__open'; open.setAttribute('aria-label', `放大圖片：${img.alt}`);
+      img.replaceWith(open); open.append(img);
+      const hint = document.createElement('span'); hint.className = 'zoom__hint'; hint.textContent = '點圖放大'; hint.setAttribute('aria-hidden', 'true'); open.append(hint);
+      open.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; big.style.setProperty('--w', `${img.getAttribute('width')}px`); box.showModal(); });
+    });
+    box.addEventListener('click', (e) => { if (e.target !== big) box.close(); });
+  })();
+</script></body></html>

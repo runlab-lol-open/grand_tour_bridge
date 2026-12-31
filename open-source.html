@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>開源與測試｜GrandTourBridge</title><meta name="description" content="安裝程式、預計開放的模組、不開放的核心，以及測試方式"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/tdf.css"></head><body class="page-open-source"><a class="skip" href="#content">跳到內容</a><header class="race-bar"><div class="race-bar__inner"><a class="brand" href="index.html" aria-label="GrandTourBridge 首頁"><span class="brand__mark" aria-hidden="true"></span><span class="brand__text">GRANDTOUR<b>BRIDGE</b></span></a><button type="button" class="nav-toggle__btn" id="nav-toggle" aria-label="網站選單" aria-expanded="false" aria-controls="race-nav"><span></span><span></span><span></span></button><nav class="race-nav" id="race-nav" aria-label="網站導覽"><a href="index.html">首頁</a><a href="start.html"><span class="race-nav__no">01</span>開始騎</a><a href="routes.html"><span class="race-nav__no">02</span>路線</a><a href="outputs.html"><span class="race-nav__no">03</span>騎乘紀錄</a><a href="physics.html"><span class="race-nav__no">04</span>物理</a><a href="help.html"><span class="race-nav__no">05</span>疑難排解</a><a href="open-source.html" aria-current="page"><span class="race-nav__no">06</span>開源與測試</a><a href="report.html"><span class="race-nav__no">07</span>回報問題</a><a href="legal.html"><span class="race-nav__no">08</span>聲明</a><a class="race-nav__lang" href="en/open-source.html" lang="en" hreflang="en">English</a></nav></div><div class="race-bar__stripe" aria-hidden="true"></div></header><main id="content"><section class="stage-head stage-head--white"><div class="stage-head__inner"><div class="stage-head__no"><small>STAGE</small>06</div><div><p class="stage-head__kicker">開源與測試</p><h1>開源計畫與測試</h1><p class="stage-head__sub">安裝程式、預計開放的模組、不開放的核心，以及測試方式</p></div></div><div class="stage-head__real"><figure class="hero-stage hero-stage--head" aria-label="Stage 37 剖面：Nice › Nice"><div class="hero-stage__plot"><svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,126.0 L5.0,125.5 L10.0,125.5 L15.0,125.9 L20.0,125.8 L25.0,125.5 L30.0,125.4 L35.0,125.4 L40.0,124.6 L45.0,124.6 L50.0,124.6 L55.0,124.4 L60.0,124.3 L65.0,123.8 L70.0,123.6 L75.0,123.3 L80.0,123.1 L85.0,123.0 L90.0,122.9 L95.0,122.5 L100.0,122.1 L105.0,122.1 L110.0,121.7 L115.0,121.1 L120.0,120.7 L125.0,120.7 L130.0,120.4 L135.0,119.9 L140.0,119.6 L145.0,119.2 L150.0,118.4 L155.0,118.4 L160.0,118.6 L165.0,117.8 L170.0,117.6 L175.0,117.4 L180.0,117.2 L185.0,117.0 L190.0,116.6 L195.0,116.3 L200.0,115.6 L205.0,115.5 L210.0,114.9 L215.0,114.9 L220.0,114.2 L225.0,113.8 L230.0,112.2 L235.0,107.5 L240.0,103.5 L245.0,99.1 L250.0,95.7 L255.0,92.5 L260.0,89.0 L265.0,85.7 L270.0,82.4 L275.0,78.8 L280.0,76.0 L285.0,74.8 L290.0,73.4 L295.0,72.3 L300.0,71.6 L305.0,70.9 L310.0,69.9 L315.0,68.4 L320.0,66.3 L325.0,64.3 L330.0,64.2 L335.0,64.9 L340.0,66.6 L345.0,68.2 L350.0,69.6 L355.0,71.3 L360.0,72.4 L365.0,74.2 L370.0,75.6 L375.0,77.1 L380.0,78.6 L385.0,80.1 L390.0,81.8 L395.0,83.1 L400.0,78.2 L405.0,73.8 L410.0,69.7 L415.0,65.7 L420.0,61.8 L425.0,60.2 L430.0,58.6 L435.0,57.4 L440.0,56.2 L445.0,55.0 L450.0,53.8 L455.0,57.2 L460.0,61.5 L465.0,64.1 L470.0,65.8 L475.0,68.7 L480.0,72.4 L485.0,75.5 L490.0,79.2 L495.0,82.3 L500.0,85.8 L505.0,89.0 L510.0,92.7 L515.0,97.2 L520.0,100.6 L525.0,104.8 L530.0,105.6 L535.0,104.4 L540.0,102.2 L545.0,101.2 L550.0,97.2 L555.0,95.2 L560.0,94.4 L565.0,91.9 L570.0,89.4 L575.0,86.9 L580.0,84.3 L585.0,81.8 L590.0,79.4 L595.0,76.8 L600.0,74.2 L605.0,73.2 L610.0,77.1 L615.0,77.6 L620.0,79.8 L625.0,82.5 L630.0,84.9 L635.0,86.4 L640.0,87.7 L645.0,87.4 L650.0,88.8 L655.0,90.6 L660.0,92.5 L665.0,94.9 L670.0,97.3 L675.0,98.5 L680.0,99.8 L685.0,100.6 L690.0,101.4 L695.0,101.5 L700.0,99.0 L705.0,93.7 L710.0,90.2 L715.0,86.2 L720.0,82.2 L725.0,78.4 L730.0,74.2 L735.0,70.3 L740.0,66.3 L745.0,62.5 L750.0,58.2 L755.0,54.0 L760.0,50.7 L765.0,47.7 L770.0,46.0 L775.0,47.9 L780.0,49.0 L785.0,49.9 L790.0,50.5 L795.0,51.5 L800.0,52.6 L805.0,53.6 L810.0,53.3 L815.0,53.2 L820.0,54.5 L825.0,55.0 L830.0,54.0 L835.0,54.0 L840.0,57.3 L845.0,61.0 L850.0,65.2 L855.0,69.9 L860.0,74.3 L865.0,75.2 L870.0,74.6 L875.0,74.7 L880.0,78.0 L885.0,81.0 L890.0,84.2 L895.0,85.1 L900.0,86.3 L905.0,84.5 L910.0,85.6 L915.0,89.4 L920.0,92.7 L925.0,94.6 L930.0,96.6 L935.0,100.0 L940.0,102.5 L945.0,103.8 L950.0,106.0 L955.0,107.7 L960.0,108.1 L965.0,109.1 L970.0,111.6 L975.0,116.5 L980.0,119.4 L985.0,123.4 L990.0,123.8 L995.0,122.7 L1000.0,118.8 L1005.0,115.0 L1010.0,111.0 L1015.0,106.8 L1020.0,99.4 L1025.0,92.5 L1030.0,87.3 L1035.0,85.9 L1040.0,81.3 L1045.0,78.0 L1050.0,74.4 L1055.0,70.8 L1060.0,69.1 L1065.0,68.5 L1070.0,69.5 L1075.0,68.4 L1080.0,72.7 L1085.0,77.7 L1090.0,84.2 L1095.0,86.3 L1100.0,84.5 L1105.0,85.8 L1110.0,89.7 L1115.0,92.8 L1120.0,94.6 L1125.0,96.8 L1130.0,100.2 L1135.0,102.3 L1140.0,104.1 L1145.0,105.9 L1150.0,107.8 L1155.0,108.1 L1160.0,109.2 L1165.0,111.9 L1170.0,116.7 L1175.0,119.6 L1180.0,123.5 L1185.0,124.6 L1190.0,125.5 L1195.0,125.5 L1200.0,126.0 L1200,150 L0,150 Z" class="area"></path><path d="M0.0,126.0 L5.0,125.5 L10.0,125.5 L15.0,125.9 L20.0,125.8 L25.0,125.5 L30.0,125.4 L35.0,125.4 L40.0,124.6 L45.0,124.6 L50.0,124.6 L55.0,124.4 L60.0,124.3 L65.0,123.8 L70.0,123.6 L75.0,123.3 L80.0,123.1 L85.0,123.0 L90.0,122.9 L95.0,122.5 L100.0,122.1 L105.0,122.1 L110.0,121.7 L115.0,121.1 L120.0,120.7 L125.0,120.7 L130.0,120.4 L135.0,119.9 L140.0,119.6 L145.0,119.2 L150.0,118.4 L155.0,118.4 L160.0,118.6 L165.0,117.8 L170.0,117.6 L175.0,117.4 L180.0,117.2 L185.0,117.0 L190.0,116.6 L195.0,116.3 L200.0,115.6 L205.0,115.5 L210.0,114.9 L215.0,114.9 L220.0,114.2 L225.0,113.8 L230.0,112.2 L235.0,107.5 L240.0,103.5 L245.0,99.1 L250.0,95.7 L255.0,92.5 L260.0,89.0 L265.0,85.7 L270.0,82.4 L275.0,78.8 L280.0,76.0 L285.0,74.8 L290.0,73.4 L295.0,72.3 L300.0,71.6 L305.0,70.9 L310.0,69.9 L315.0,68.4 L320.0,66.3 L325.0,64.3 L330.0,64.2 L335.0,64.9 L340.0,66.6 L345.0,68.2 L350.0,69.6 L355.0,71.3 L360.0,72.4 L365.0,74.2 L370.0,75.6 L375.0,77.1 L380.0,78.6 L385.0,80.1 L390.0,81.8 L395.0,83.1 L400.0,78.2 L405.0,73.8 L410.0,69.7 L415.0,65.7 L420.0,61.8 L425.0,60.2 L430.0,58.6 L435.0,57.4 L440.0,56.2 L445.0,55.0 L450.0,53.8 L455.0,57.2 L460.0,61.5 L465.0,64.1 L470.0,65.8 L475.0,68.7 L480.0,72.4 L485.0,75.5 L490.0,79.2 L495.0,82.3 L500.0,85.8 L505.0,89.0 L510.0,92.7 L515.0,97.2 L520.0,100.6 L525.0,104.8 L530.0,105.6 L535.0,104.4 L540.0,102.2 L545.0,101.2 L550.0,97.2 L555.0,95.2 L560.0,94.4 L565.0,91.9 L570.0,89.4 L575.0,86.9 L580.0,84.3 L585.0,81.8 L590.0,79.4 L595.0,76.8 L600.0,74.2 L605.0,73.2 L610.0,77.1 L615.0,77.6 L620.0,79.8 L625.0,82.5 L630.0,84.9 L635.0,86.4 L640.0,87.7 L645.0,87.4 L650.0,88.8 L655.0,90.6 L660.0,92.5 L665.0,94.9 L670.0,97.3 L675.0,98.5 L680.0,99.8 L685.0,100.6 L690.0,101.4 L695.0,101.5 L700.0,99.0 L705.0,93.7 L710.0,90.2 L715.0,86.2 L720.0,82.2 L725.0,78.4 L730.0,74.2 L735.0,70.3 L740.0,66.3 L745.0,62.5 L750.0,58.2 L755.0,54.0 L760.0,50.7 L765.0,47.7 L770.0,46.0 L775.0,47.9 L780.0,49.0 L785.0,49.9 L790.0,50.5 L795.0,51.5 L800.0,52.6 L805.0,53.6 L810.0,53.3 L815.0,53.2 L820.0,54.5 L825.0,55.0 L830.0,54.0 L835.0,54.0 L840.0,57.3 L845.0,61.0 L850.0,65.2 L855.0,69.9 L860.0,74.3 L865.0,75.2 L870.0,74.6 L875.0,74.7 L880.0,78.0 L885.0,81.0 L890.0,84.2 L895.0,85.1 L900.0,86.3 L905.0,84.5 L910.0,85.6 L915.0,89.4 L920.0,92.7 L925.0,94.6 L930.0,96.6 L935.0,100.0 L940.0,102.5 L945.0,103.8 L950.0,106.0 L955.0,107.7 L960.0,108.1 L965.0,109.1 L970.0,111.6 L975.0,116.5 L980.0,119.4 L985.0,123.4 L990.0,123.8 L995.0,122.7 L1000.0,118.8 L1005.0,115.0 L1010.0,111.0 L1015.0,106.8 L1020.0,99.4 L1025.0,92.5 L1030.0,87.3 L1035.0,85.9 L1040.0,81.3 L1045.0,78.0 L1050.0,74.4 L1055.0,70.8 L1060.0,69.1 L1065.0,68.5 L1070.0,69.5 L1075.0,68.4 L1080.0,72.7 L1085.0,77.7 L1090.0,84.2 L1095.0,86.3 L1100.0,84.5 L1105.0,85.8 L1110.0,89.7 L1115.0,92.8 L1120.0,94.6 L1125.0,96.8 L1130.0,100.2 L1135.0,102.3 L1140.0,104.1 L1145.0,105.9 L1150.0,107.8 L1155.0,108.1 L1160.0,109.2 L1165.0,111.9 L1170.0,116.7 L1175.0,119.6 L1180.0,123.5 L1185.0,124.6 L1190.0,125.5 L1195.0,125.5 L1200.0,126.0" class="line"></path></svg><span class="hero-stage__mark hero-stage__mark--start" style="left:0%;top:84%"><i></i><em>Nice</em></span><span class="hero-stage__mark hero-stage__mark--finish" style="left:100%;top:84%"><i></i><em>Nice</em></span></div></figure></div></section><nav class="roadbook" aria-label="本頁章節"><span class="roadbook__label">本站途經</span><ol><li><a href="#open-source"><span>KM 00</span>哪些是開源的？</a></li><li><a href="#testing"><span>KM 10</span>我們怎麼測試？</a></li></ol></nav><div class="chapters"><article class="chapter" id="open-source"><header class="chapter__head"><span class="chapter__km">KM 00</span><h2>哪些是開源的？</h2><p class="chapter__lede">開放的是 Bridge 的程式碼，不是你的騎乘資料。面板、訓練台連線和騎乘紀錄功能的程式碼會以 Apache License 2.0 開放；和遊戲內部溝通的核心不開放。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>面板、訓練台連線、騎乘紀錄、HUD、sim road 換算都會開放。</li><li>三個和遊戲內部相關的 DLL 不開放，免費隨 Bridge 提供。</li><li>分兩步公開：先發佈安裝程式，再一次公開全部開放原始碼。第一步已經完成。</li></ol></aside><div class="prose"><h3 id="三個部分三種狀態">三個部分，三種狀態</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>會開放原始碼嗎？</th>
+<th>現在的狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>安裝程式</strong></td>
+<td>免費下載，不是原始碼</td>
+<td>測試版<a href="https://github.com/runlab-lol-open/grand_tour_bridge/releases/tag/v0.9.0-beta.26">已開放下載</a></td>
+</tr>
+<tr>
+<td><strong>面板、訓練台連線、騎乘紀錄等模組</strong></td>
+<td>會，Apache License 2.0</td>
+<td>還沒公開</td>
+</tr>
+<tr>
+<td><strong>和遊戲溝通的核心</strong></td>
+<td>不會</td>
+<td>免費隨安裝程式提供</td>
+</tr>
+</tbody>
+</table>
+<h3 id="為什麼這樣分">為什麼這樣分</h3>
+<p>面板、訓練台連線和騎乘紀錄功能的<strong>程式碼</strong>，會以 Apache License 2.0 開放，讓你可以自己檢查 Bridge 在你的電腦上做了什麼。只有和遊戲溝通的核心不開放。</p>
+<p>開放的只有程式碼。<strong>你的騎乘紀錄和個人設定只存在你自己的電腦上，不會被公開，Bridge 也不會上傳。</strong></p>
+<h3 id="data-flow">資料怎麼流動</h3>
+<table>
+<thead>
+<tr>
+<th>段落</th>
+<th>開放？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>你的訓練台</td>
+<td>—</td>
+</tr>
+<tr>
+<td>訓練台連線</td>
+<td>開放</td>
+</tr>
+<tr>
+<td>核心介面 SDK（一個有版本號的 C 標頭檔）</td>
+<td>開放</td>
+</tr>
+<tr>
+<td>遊戲核心</td>
+<td>不開放</td>
+</tr>
+<tr>
+<td>《環法自行車賽 2025》</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>核心把遊戲裡的路況交回來；HUD、騎乘紀錄和 <a href="physics.html#what-we-send">sim road 的換算</a>都在開放的一側處理。</p>
+<h3 id="open-modules">開放的模組</h3>
+<table>
+<thead>
+<tr>
+<th>模組</th>
+<th>做什麼</th>
+<th>技術</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>訓練台連線</td>
+<td>藍牙 FE-C、FTMS、功率計（CPS），以及 ANT+ 序列埠與 USB；指令的編碼、解碼與每一筆寫入紀錄</td>
+<td>Python：bleak、PyWinRT、pySerial、PyUSB</td>
+</tr>
+<tr>
+<td>Windows 藍牙傳輸</td>
+<td>找裝置、連線、斷線自動重連</td>
+<td>C++，附模擬裝置測試</td>
+</tr>
+<tr>
+<td>騎乘紀錄與 FIT</td>
+<td>FIT 檔、描述、截圖、當機復原</td>
+<td>C++，附合成資料測試</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td>數據、路線地圖、剖面圖的繪製</td>
+<td>C++：Dear ImGui、GeographicLib</td>
+</tr>
+<tr>
+<td>sim road 訓練台指令</td>
+<td>把路況換算成訓練台指令，含範圍限制</td>
+<td>C++，附通訊協定測試</td>
+</tr>
+<tr>
+<td>診斷與問題回報</td>
+<td>只存在你電腦上的報告檔與可複製文字</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>核心介面 SDK</td>
+<td>開放程式與閉源核心之間唯一的通道</td>
+<td>C / CMake 套件</td>
+</tr>
+<tr>
+<td>Bridge 面板</td>
+<td>配對、選賽段、騎乘設定與摘要畫面。計畫開放，目前還在和核心完全分開</td>
+<td>C++：Dear ImGui</td>
+</tr>
+</tbody>
+</table>
+<p>每個開放模組都附自己的測試，用模擬資料執行，不需要遊戲，也不需要真的訓練台。</p>
+<h3 id="closed-parts">不開放的部分</h3>
+<ul>
+<li><code>tdf_telemetry.dll</code>：讀取遊戲裡的路況與比賽狀態</li>
+<li><code>tdf_physiology_loader_helper.dll</code>：將你每一次踩踏的功率送入遊戲，由遊戲算出車手的速度；你設定的身高、體重和 AI 難度也由它送入</li>
+<li><code>tdf_native_steering_helper.dll</code>：自動轉向</li>
+</ul>
+<p>心率不在這裡面：接收、顯示心率和把它寫進 FIT 檔的程式都屬於開放的部分。踏頻和心率都不會影響遊戲裡的車手，各項數據去了哪裡，見<a href="outputs.html#data-fields">數據對照</a>。</p>
+<p>這三個檔案和遊戲內部直接相關。為了尊重遊戲製作者的權利，我們不公開它們的原始碼，也不公開遊戲內部如何運作的研究。它們免費隨 Bridge 提供。</p>
+<p>因為它們要讀取遊戲的狀態，加上安裝程式還沒有程式碼簽章，有些防毒軟體可能會警告，說明見<a href="legal.html">聲明與安全</a>。</p>
+<h3 id="timeline">什麼時候公開</h3>
+<ol>
+<li><strong>第一步</strong>：在 GitHub 發佈安裝程式與 SHA-256 檢查碼、條款和第三方授權。</li>
+<li><strong>第二步</strong>：開放部分能不靠核心原始碼獨立建置之後，一次公開全部開放原始碼。</li>
+</ol>
+<p>第一步已經完成，第二步還沒公開。我們不會先說開源，再交出不完整的程式碼。</p>
+<h3 id="packages">第三方套件</h3>
+<table>
+<thead>
+<tr>
+<th>套件</th>
+<th>用途</th>
+<th>授權</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dear ImGui 1.92.5</td>
+<td>面板與 HUD</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>GeographicLib 2.7</td>
+<td>地圖計算</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>ViGEmClient</td>
+<td>螢幕手把（驅動程式 ViGEmBus 不含在內，要自己安裝）</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>CPython 3.14</td>
+<td>內建執行環境</td>
+<td>PSF-2.0</td>
+</tr>
+<tr>
+<td>bleak、PyWinRT、pySerial、PyUSB</td>
+<td>藍牙、ANT+ 與序列埠連線</td>
+<td>MIT / BSD-3-Clause</td>
+</tr>
+<tr>
+<td>路線讀取程式 <code>tdf_route_extract.exe</code>（獨立執行，含 ooz）</td>
+<td>從你自己的遊戲讀出路線</td>
+<td>GPL-3.0 以上</td>
+</tr>
+<tr>
+<td>Microsoft Visual C++ 執行檔</td>
+<td>執行環境</td>
+<td>Microsoft 可轉散發條款</td>
+</tr>
+<tr>
+<td>Barlow、Chivo、Material Symbols</td>
+<td>字型與圖示</td>
+<td>OFL 1.1 / Apache-2.0</td>
+</tr>
+</tbody>
+</table>
+<p>完整授權文字附在安裝資料夾的 THIRD-PARTY-NOTICES.txt。正式網站的這張表由同一份清單自動產生。</p>
+<p>我們怎麼驗證這些模組，見<a href="open-source.html#testing">我們怎麼測試？</a>。為什麼核心不開源，也寫在<a href="legal.html">聲明與安全</a>。問題回報同樣不經過網路，見<a href="report.html">遇到問題怎麼回報？</a>。</p>
+</div></article><article class="chapter" id="testing"><header class="chapter__head"><span class="chapter__km">KM 10</span><h2>我們怎麼測試？</h2><p class="chapter__lede">我們有兩種測試：真人騎上真實的訓練台，以及我們自己做的虛擬騎手。兩種都要騎完整場比賽才算數。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>真人騎乘：ThinkRider X703 智慧訓練台，搭配 Polar H10 心率帶。</li><li>虛擬騎手：我們自己做的 ESP32 裝置，透過藍牙扮成訓練台，騎過 Bridge 能選的全部 102 條路線。第 82 站需要遊戲的 DLC，不在 Bridge 的賽段清單裡。</li><li>每一趟檢查三件事：沒有錯誤、FIT 正確、Bridge 和遊戲都乾淨關閉。</li></ol></aside><div class="prose"><h4 id="真人騎上真實訓練台">真人騎上真實訓練台</h4>
+<p>我們自己騎上 <strong>ThinkRider X703</strong> 智慧訓練台，戴著 <strong>Polar H10</strong> 心率帶，用 Bridge 騎完遊戲裡的比賽：踩出的功率推動遊戲裡的車手，踏頻和心率顯示在 HUD，騎完一起存成 FIT 檔。</p>
+<h4 id="虛擬騎手騎過-102-條路線">虛擬騎手騎過 102 條路線</h4>
+<p>一個人沒辦法把 102 條路線都反覆騎過，所以我們自己做了一個虛擬騎手：一塊 <strong>ESP32</strong> 開發板，透過藍牙扮成 FE-C 或 FTMS 訓練台，照設定好的功率一直踩。它讓我們能在每次修改後，挑不同的路線完整騎過，包括平路、山岳、計時賽和單日賽。</p>
+<h4 id="每一趟都要完整騎完">每一趟都要完整騎完</h4>
+<p>不論是真人還是虛擬騎手，每一趟都從開啟 Bridge、配對、騎完整站，一路到存檔離開，並檢查三件事：</p>
+<ol>
+<li>過程中沒有錯誤。</li>
+<li>FIT 檔正確：距離、功率、心率和虛擬路線都在。</li>
+<li>Bridge 和遊戲都乾淨地關閉。</li>
+</ol>
+<p>全部路線列在<a href="routes.html">路線</a>頁。你遇到的問題，可以照<a href="report.html">回報問題</a>的方式告訴我們。</p>
+</div></article></div><nav class="stage-pager" aria-label="上一站與下一站"><a class="prev" href="help.html"><small>← 上一站 · STAGE 05</small><span>疑難排解</span></a><a class="next" href="report.html"><small>下一站 · STAGE 07 →</small><span>回報問題</span></a></nav></main><footer class="race-foot"><div class="race-foot__inner"><div class="race-foot__brand"><span class="brand__mark" aria-hidden="true"></span><div><b>GRANDTOUR<i>BRIDGE</i></b><br><span>把智慧訓練台接上自行車遊戲</span></div></div><nav class="race-foot__nav" aria-label="頁尾導覽"><a href="index.html">首頁</a><a href="start.html">開始騎</a><a href="routes.html">路線</a><a href="outputs.html">騎乘紀錄</a><a href="physics.html">物理</a><a href="help.html">疑難排解</a><a href="open-source.html">開源與測試</a><a href="report.html">回報問題</a><a href="legal.html">聲明</a></nav><p class="race-foot__note">GrandTourBridge 是 runlab.lol 的獨立專案：為《環法自行車賽 2025》遊戲製作的免費、非官方智慧訓練台整合，與遊戲開發商、發行商及 A.S.O. 無關，也未獲其認可或贊助。Bridge 不連網、不上傳任何資料。</p></div></footer><dialog class="zoom" aria-label="放大圖片"><button type="button" class="zoom__close">關閉 ✕</button><div class="zoom__pane"><img alt=""></div></dialog><script>
+  (() => {
+    // Menu button (narrow screens): Enter/Space open it, Esc closes it and gives the focus back.
+    const button = document.getElementById('nav-toggle'), nav = document.getElementById('race-nav');
+    const set = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (open) nav.style.setProperty('--room', `${innerHeight - Math.ceil(document.querySelector('.race-bar__inner .brand').getBoundingClientRect().bottom) - 28}px`);
+    };
+    button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { set(false); button.focus(); } });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('resize', () => { if (button.getAttribute('aria-expanded') === 'true') set(true); });
+    // Teaching pictures open larger, in their own scrolling pane.
+    const box = document.querySelector('dialog.zoom'), big = box.querySelector('img');
+    document.querySelectorAll('figure.gui:not(.app-entry) > img').forEach((img) => {
+      const open = document.createElement('button');
+      open.type = 'button'; open.className = 'zoom__open'; open.setAttribute('aria-label', `放大圖片：${img.alt}`);
+      img.replaceWith(open); open.append(img);
+      const hint = document.createElement('span'); hint.className = 'zoom__hint'; hint.textContent = '點圖放大'; hint.setAttribute('aria-hidden', 'true'); open.append(hint);
+      open.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; big.style.setProperty('--w', `${img.getAttribute('width')}px`); box.showModal(); });
+    });
+    box.addEventListener('click', (e) => { if (e.target !== big) box.close(); });
+  })();
+</script></body></html>

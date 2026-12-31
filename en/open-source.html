@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Open source | GrandTourBridge</title><meta name="description" content="The installer, the modules we plan to open, the core that stays closed, and how we test"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/tdf.css"></head><body class="page-open-source"><a class="skip" href="#content">Skip to content</a><header class="race-bar"><div class="race-bar__inner"><a class="brand" href="index.html" aria-label="GrandTourBridge home"><span class="brand__mark" aria-hidden="true"></span><span class="brand__text">GRANDTOUR<b>BRIDGE</b></span></a><button type="button" class="nav-toggle__btn" id="nav-toggle" aria-label="Site menu" aria-expanded="false" aria-controls="race-nav"><span></span><span></span><span></span></button><nav class="race-nav" id="race-nav" aria-label="Site navigation"><a href="index.html">Home</a><a href="start.html"><span class="race-nav__no">01</span>Get started</a><a href="routes.html"><span class="race-nav__no">02</span>Routes</a><a href="outputs.html"><span class="race-nav__no">03</span>Your rides</a><a href="physics.html"><span class="race-nav__no">04</span>Physics</a><a href="help.html"><span class="race-nav__no">05</span>Help</a><a href="open-source.html" aria-current="page"><span class="race-nav__no">06</span>Open source</a><a href="report.html"><span class="race-nav__no">07</span>Report</a><a href="legal.html"><span class="race-nav__no">08</span>Legal</a><a class="race-nav__lang" href="../open-source.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a></nav></div><div class="race-bar__stripe" aria-hidden="true"></div></header><main id="content"><section class="stage-head stage-head--white"><div class="stage-head__inner"><div class="stage-head__no"><small>STAGE</small>06</div><div><p class="stage-head__kicker">Open source</p><h1>Open source and testing</h1><p class="stage-head__sub">The installer, the modules we plan to open, the core that stays closed, and how we test</p></div></div><div class="stage-head__real"><figure class="hero-stage hero-stage--head" aria-label="Stage 37 profile: Nice › Nice"><div class="hero-stage__plot"><svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,126.0 L5.0,125.5 L10.0,125.5 L15.0,125.9 L20.0,125.8 L25.0,125.5 L30.0,125.4 L35.0,125.4 L40.0,124.6 L45.0,124.6 L50.0,124.6 L55.0,124.4 L60.0,124.3 L65.0,123.8 L70.0,123.6 L75.0,123.3 L80.0,123.1 L85.0,123.0 L90.0,122.9 L95.0,122.5 L100.0,122.1 L105.0,122.1 L110.0,121.7 L115.0,121.1 L120.0,120.7 L125.0,120.7 L130.0,120.4 L135.0,119.9 L140.0,119.6 L145.0,119.2 L150.0,118.4 L155.0,118.4 L160.0,118.6 L165.0,117.8 L170.0,117.6 L175.0,117.4 L180.0,117.2 L185.0,117.0 L190.0,116.6 L195.0,116.3 L200.0,115.6 L205.0,115.5 L210.0,114.9 L215.0,114.9 L220.0,114.2 L225.0,113.8 L230.0,112.2 L235.0,107.5 L240.0,103.5 L245.0,99.1 L250.0,95.7 L255.0,92.5 L260.0,89.0 L265.0,85.7 L270.0,82.4 L275.0,78.8 L280.0,76.0 L285.0,74.8 L290.0,73.4 L295.0,72.3 L300.0,71.6 L305.0,70.9 L310.0,69.9 L315.0,68.4 L320.0,66.3 L325.0,64.3 L330.0,64.2 L335.0,64.9 L340.0,66.6 L345.0,68.2 L350.0,69.6 L355.0,71.3 L360.0,72.4 L365.0,74.2 L370.0,75.6 L375.0,77.1 L380.0,78.6 L385.0,80.1 L390.0,81.8 L395.0,83.1 L400.0,78.2 L405.0,73.8 L410.0,69.7 L415.0,65.7 L420.0,61.8 L425.0,60.2 L430.0,58.6 L435.0,57.4 L440.0,56.2 L445.0,55.0 L450.0,53.8 L455.0,57.2 L460.0,61.5 L465.0,64.1 L470.0,65.8 L475.0,68.7 L480.0,72.4 L485.0,75.5 L490.0,79.2 L495.0,82.3 L500.0,85.8 L505.0,89.0 L510.0,92.7 L515.0,97.2 L520.0,100.6 L525.0,104.8 L530.0,105.6 L535.0,104.4 L540.0,102.2 L545.0,101.2 L550.0,97.2 L555.0,95.2 L560.0,94.4 L565.0,91.9 L570.0,89.4 L575.0,86.9 L580.0,84.3 L585.0,81.8 L590.0,79.4 L595.0,76.8 L600.0,74.2 L605.0,73.2 L610.0,77.1 L615.0,77.6 L620.0,79.8 L625.0,82.5 L630.0,84.9 L635.0,86.4 L640.0,87.7 L645.0,87.4 L650.0,88.8 L655.0,90.6 L660.0,92.5 L665.0,94.9 L670.0,97.3 L675.0,98.5 L680.0,99.8 L685.0,100.6 L690.0,101.4 L695.0,101.5 L700.0,99.0 L705.0,93.7 L710.0,90.2 L715.0,86.2 L720.0,82.2 L725.0,78.4 L730.0,74.2 L735.0,70.3 L740.0,66.3 L745.0,62.5 L750.0,58.2 L755.0,54.0 L760.0,50.7 L765.0,47.7 L770.0,46.0 L775.0,47.9 L780.0,49.0 L785.0,49.9 L790.0,50.5 L795.0,51.5 L800.0,52.6 L805.0,53.6 L810.0,53.3 L815.0,53.2 L820.0,54.5 L825.0,55.0 L830.0,54.0 L835.0,54.0 L840.0,57.3 L845.0,61.0 L850.0,65.2 L855.0,69.9 L860.0,74.3 L865.0,75.2 L870.0,74.6 L875.0,74.7 L880.0,78.0 L885.0,81.0 L890.0,84.2 L895.0,85.1 L900.0,86.3 L905.0,84.5 L910.0,85.6 L915.0,89.4 L920.0,92.7 L925.0,94.6 L930.0,96.6 L935.0,100.0 L940.0,102.5 L945.0,103.8 L950.0,106.0 L955.0,107.7 L960.0,108.1 L965.0,109.1 L970.0,111.6 L975.0,116.5 L980.0,119.4 L985.0,123.4 L990.0,123.8 L995.0,122.7 L1000.0,118.8 L1005.0,115.0 L1010.0,111.0 L1015.0,106.8 L1020.0,99.4 L1025.0,92.5 L1030.0,87.3 L1035.0,85.9 L1040.0,81.3 L1045.0,78.0 L1050.0,74.4 L1055.0,70.8 L1060.0,69.1 L1065.0,68.5 L1070.0,69.5 L1075.0,68.4 L1080.0,72.7 L1085.0,77.7 L1090.0,84.2 L1095.0,86.3 L1100.0,84.5 L1105.0,85.8 L1110.0,89.7 L1115.0,92.8 L1120.0,94.6 L1125.0,96.8 L1130.0,100.2 L1135.0,102.3 L1140.0,104.1 L1145.0,105.9 L1150.0,107.8 L1155.0,108.1 L1160.0,109.2 L1165.0,111.9 L1170.0,116.7 L1175.0,119.6 L1180.0,123.5 L1185.0,124.6 L1190.0,125.5 L1195.0,125.5 L1200.0,126.0 L1200,150 L0,150 Z" class="area"></path><path d="M0.0,126.0 L5.0,125.5 L10.0,125.5 L15.0,125.9 L20.0,125.8 L25.0,125.5 L30.0,125.4 L35.0,125.4 L40.0,124.6 L45.0,124.6 L50.0,124.6 L55.0,124.4 L60.0,124.3 L65.0,123.8 L70.0,123.6 L75.0,123.3 L80.0,123.1 L85.0,123.0 L90.0,122.9 L95.0,122.5 L100.0,122.1 L105.0,122.1 L110.0,121.7 L115.0,121.1 L120.0,120.7 L125.0,120.7 L130.0,120.4 L135.0,119.9 L140.0,119.6 L145.0,119.2 L150.0,118.4 L155.0,118.4 L160.0,118.6 L165.0,117.8 L170.0,117.6 L175.0,117.4 L180.0,117.2 L185.0,117.0 L190.0,116.6 L195.0,116.3 L200.0,115.6 L205.0,115.5 L210.0,114.9 L215.0,114.9 L220.0,114.2 L225.0,113.8 L230.0,112.2 L235.0,107.5 L240.0,103.5 L245.0,99.1 L250.0,95.7 L255.0,92.5 L260.0,89.0 L265.0,85.7 L270.0,82.4 L275.0,78.8 L280.0,76.0 L285.0,74.8 L290.0,73.4 L295.0,72.3 L300.0,71.6 L305.0,70.9 L310.0,69.9 L315.0,68.4 L320.0,66.3 L325.0,64.3 L330.0,64.2 L335.0,64.9 L340.0,66.6 L345.0,68.2 L350.0,69.6 L355.0,71.3 L360.0,72.4 L365.0,74.2 L370.0,75.6 L375.0,77.1 L380.0,78.6 L385.0,80.1 L390.0,81.8 L395.0,83.1 L400.0,78.2 L405.0,73.8 L410.0,69.7 L415.0,65.7 L420.0,61.8 L425.0,60.2 L430.0,58.6 L435.0,57.4 L440.0,56.2 L445.0,55.0 L450.0,53.8 L455.0,57.2 L460.0,61.5 L465.0,64.1 L470.0,65.8 L475.0,68.7 L480.0,72.4 L485.0,75.5 L490.0,79.2 L495.0,82.3 L500.0,85.8 L505.0,89.0 L510.0,92.7 L515.0,97.2 L520.0,100.6 L525.0,104.8 L530.0,105.6 L535.0,104.4 L540.0,102.2 L545.0,101.2 L550.0,97.2 L555.0,95.2 L560.0,94.4 L565.0,91.9 L570.0,89.4 L575.0,86.9 L580.0,84.3 L585.0,81.8 L590.0,79.4 L595.0,76.8 L600.0,74.2 L605.0,73.2 L610.0,77.1 L615.0,77.6 L620.0,79.8 L625.0,82.5 L630.0,84.9 L635.0,86.4 L640.0,87.7 L645.0,87.4 L650.0,88.8 L655.0,90.6 L660.0,92.5 L665.0,94.9 L670.0,97.3 L675.0,98.5 L680.0,99.8 L685.0,100.6 L690.0,101.4 L695.0,101.5 L700.0,99.0 L705.0,93.7 L710.0,90.2 L715.0,86.2 L720.0,82.2 L725.0,78.4 L730.0,74.2 L735.0,70.3 L740.0,66.3 L745.0,62.5 L750.0,58.2 L755.0,54.0 L760.0,50.7 L765.0,47.7 L770.0,46.0 L775.0,47.9 L780.0,49.0 L785.0,49.9 L790.0,50.5 L795.0,51.5 L800.0,52.6 L805.0,53.6 L810.0,53.3 L815.0,53.2 L820.0,54.5 L825.0,55.0 L830.0,54.0 L835.0,54.0 L840.0,57.3 L845.0,61.0 L850.0,65.2 L855.0,69.9 L860.0,74.3 L865.0,75.2 L870.0,74.6 L875.0,74.7 L880.0,78.0 L885.0,81.0 L890.0,84.2 L895.0,85.1 L900.0,86.3 L905.0,84.5 L910.0,85.6 L915.0,89.4 L920.0,92.7 L925.0,94.6 L930.0,96.6 L935.0,100.0 L940.0,102.5 L945.0,103.8 L950.0,106.0 L955.0,107.7 L960.0,108.1 L965.0,109.1 L970.0,111.6 L975.0,116.5 L980.0,119.4 L985.0,123.4 L990.0,123.8 L995.0,122.7 L1000.0,118.8 L1005.0,115.0 L1010.0,111.0 L1015.0,106.8 L1020.0,99.4 L1025.0,92.5 L1030.0,87.3 L1035.0,85.9 L1040.0,81.3 L1045.0,78.0 L1050.0,74.4 L1055.0,70.8 L1060.0,69.1 L1065.0,68.5 L1070.0,69.5 L1075.0,68.4 L1080.0,72.7 L1085.0,77.7 L1090.0,84.2 L1095.0,86.3 L1100.0,84.5 L1105.0,85.8 L1110.0,89.7 L1115.0,92.8 L1120.0,94.6 L1125.0,96.8 L1130.0,100.2 L1135.0,102.3 L1140.0,104.1 L1145.0,105.9 L1150.0,107.8 L1155.0,108.1 L1160.0,109.2 L1165.0,111.9 L1170.0,116.7 L1175.0,119.6 L1180.0,123.5 L1185.0,124.6 L1190.0,125.5 L1195.0,125.5 L1200.0,126.0" class="line"></path></svg><span class="hero-stage__mark hero-stage__mark--start" style="left:0%;top:84%"><i></i><em>Nice</em></span><span class="hero-stage__mark hero-stage__mark--finish" style="left:100%;top:84%"><i></i><em>Nice</em></span></div></figure></div></section><nav class="roadbook" aria-label="Chapters on this page"><span class="roadbook__label">On this stage</span><ol><li><a href="#open-source"><span>KM 00</span>Which parts are open source?</a></li><li><a href="#testing"><span>KM 10</span>How do we test?</a></li></ol></nav><div class="chapters"><article class="chapter" id="open-source"><header class="chapter__head"><span class="chapter__km">KM 00</span><h2>Which parts are open source?</h2><p class="chapter__lede">What we open is the Bridge&#39;s program code, not your ride data. The code for the panel, trainer connections and ride recording will be released under the Apache License 2.0. The core that talks to the inside of the game stays closed.</p></header><aside class="points" aria-label="Key points"><h3>Key points</h3><ol><li>The panel, trainer connections, ride recording, HUD and sim road conversion will all be open.</li><li>Three DLLs that deal with the inside of the game stay closed and come free with the Bridge.</li><li>Two steps: first the installer, then all of the open source code at once. The first step is done.</li></ol></aside><div class="prose"><h3 id="three-parts-three-answers">Three parts, three answers</h3>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Will the source code be open?</th>
+<th>Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The installer</strong></td>
+<td>A free download, not source code</td>
+<td>The beta is <a href="https://github.com/runlab-lol-open/grand_tour_bridge/releases/tag/v0.9.0-beta.26">available for download</a></td>
+</tr>
+<tr>
+<td><strong>Panel, trainer connections, ride recording and other modules</strong></td>
+<td>Yes, Apache License 2.0</td>
+<td>Not public yet</td>
+</tr>
+<tr>
+<td><strong>The core that talks to the game</strong></td>
+<td>No</td>
+<td>Comes free with the installer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-we-split-it-this-way">Why we split it this way</h3>
+<p>The <strong>program code</strong> of the panel, trainer connections and ride recording will be released under the Apache License 2.0, so you can check for yourself what the Bridge does on your PC. Only the core that talks to the game stays closed.</p>
+<p>Only program code is opened. <strong>Your rides and personal settings exist only on your own PC. They are never made public, and the Bridge never uploads them.</strong></p>
+<h3 id="data-flow">How the data flows</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Open?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your trainer</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Trainer connection</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Core interface SDK (a C header with a version number)</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Game core</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td><em>Tour de France 2025</em></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The core hands back the road conditions from the game. The HUD, ride recording and <a href="physics.html#what-we-send">sim road conversion</a> all run on the open side.</p>
+<h3 id="open-modules">The open modules</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it does</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trainer connections</td>
+<td>Bluetooth FE-C, FTMS and power meters (CPS), and ANT+ over serial port and USB; encoding and decoding commands and logging every write</td>
+<td>Python: bleak, PyWinRT, pySerial, PyUSB</td>
+</tr>
+<tr>
+<td>Windows Bluetooth transport</td>
+<td>Finding devices, connecting, and reconnecting automatically</td>
+<td>C++, with tests on simulated devices</td>
+</tr>
+<tr>
+<td>Ride recording and FIT</td>
+<td>The FIT file, description, pictures and crash recovery</td>
+<td>C++, with tests on synthetic data</td>
+</tr>
+<tr>
+<td>HUD</td>
+<td>Drawing the numbers, route map and profile</td>
+<td>C++: Dear ImGui, GeographicLib</td>
+</tr>
+<tr>
+<td>sim road trainer commands</td>
+<td>Turning road conditions into trainer commands, with range limits</td>
+<td>C++, with protocol tests</td>
+</tr>
+<tr>
+<td>Diagnostics and problem reports</td>
+<td>Report files and text to copy that exist only on your PC</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>Core interface SDK</td>
+<td>The only channel between the open program and the closed core</td>
+<td>C / CMake package</td>
+</tr>
+<tr>
+<td>Bridge panel</td>
+<td>The screens for pairing, stage selection, ride configuration and summary. Planned to be open; we are still separating it fully from the core</td>
+<td>C++: Dear ImGui</td>
+</tr>
+</tbody>
+</table>
+<p>Every open module comes with its own tests. They run on simulated data and need neither the game nor a real trainer.</p>
+<h3 id="closed-parts">What stays closed</h3>
+<ul>
+<li><code>tdf_telemetry.dll</code>: reads the road conditions and the state of the race from the game</li>
+<li><code>tdf_physiology_loader_helper.dll</code>: gives the game the power of every pedal stroke, from which the game works out your rider’s speed; it also passes on your height, weight and AI difficulty</li>
+<li><code>tdf_native_steering_helper.dll</code>: auto steering</li>
+</ul>
+<p>Heart rate is not in here: the code that receives it, shows it and writes it to the FIT file belongs to the open parts. Neither cadence nor heart rate affects your rider in the game; for where each number goes, see <a href="outputs.html#data-fields">the data table</a>.</p>
+<p>These three files deal directly with the inside of the game. Out of respect for the rights of the game’s makers, we do not publish their source code or our research into how the game works inside. They come free with the Bridge.</p>
+<p>Because they need to read the state of the game, and the installer is not code-signed yet, some antivirus programs may show a warning; see <a href="legal.html">Notices and safety</a>.</p>
+<h3 id="timeline">When will it be public?</h3>
+<ol>
+<li><strong>Step one</strong>: release the installer on GitHub, with its SHA-256 checksum, the terms and the third-party licences.</li>
+<li><strong>Step two</strong>: once the open parts can be built without the core’s source code, release all of the open source code at once.</li>
+</ol>
+<p>The first step is done; the second is still to come. We will not call it open source first and hand over incomplete code later.</p>
+<h3 id="packages">Third-party packages</h3>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Used for</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dear ImGui 1.92.5</td>
+<td>Panel and HUD</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>GeographicLib 2.7</td>
+<td>Map calculations</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>ViGEmClient</td>
+<td>On-screen controller (the ViGEmBus driver is not included; you install it yourself)</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>CPython 3.14</td>
+<td>Built-in runtime</td>
+<td>PSF-2.0</td>
+</tr>
+<tr>
+<td>bleak, PyWinRT, pySerial, PyUSB</td>
+<td>Bluetooth, ANT+ and serial connections</td>
+<td>MIT / BSD-3-Clause</td>
+</tr>
+<tr>
+<td>The route reader <code>tdf_route_extract.exe</code> (runs on its own, includes ooz)</td>
+<td>Reads the routes from your own copy of the game</td>
+<td>GPL-3.0 or later</td>
+</tr>
+<tr>
+<td>Microsoft Visual C++ runtime files</td>
+<td>Runtime</td>
+<td>Microsoft redistributable terms</td>
+</tr>
+<tr>
+<td>Barlow, Chivo, Material Symbols</td>
+<td>Fonts and icons</td>
+<td>OFL 1.1 / Apache-2.0</td>
+</tr>
+</tbody>
+</table>
+<p>The full licence texts are in THIRD-PARTY-NOTICES.txt in the installation folder. On the public site, this table is generated from the same list.</p>
+<p>For how we check these modules, see <a href="open-source.html#testing">How do we test?</a> Why the core is not open source is also explained in <a href="legal.html">Notices and safety</a>. Problem reports do not go over the internet either; see <a href="report.html">How do I report a problem?</a></p>
+</div></article><article class="chapter" id="testing"><header class="chapter__head"><span class="chapter__km">KM 10</span><h2>How do we test?</h2><p class="chapter__lede">We test in two ways: a person on a real trainer, and a virtual rider we built ourselves. Either way, only a race ridden to the finish counts.</p></header><aside class="points" aria-label="Key points"><h3>Key points</h3><ol><li>A person riding: a ThinkRider X703 smart trainer with a Polar H10 heart rate strap.</li><li>A virtual rider: an ESP32 device we built, which acts as a trainer over Bluetooth and has ridden all 102 routes you can choose in the Bridge. Stage 82 needs a game DLC and is not in the Bridge's stage list.</li><li>Every ride is checked for three things: no errors, a correct FIT file, and a clean exit of the Bridge and the game.</li></ol></aside><div class="prose"><h4 id="a-person-on-a-real-trainer">A person on a real trainer</h4>
+<p>We ride a <strong>ThinkRider X703</strong> smart trainer ourselves, wearing a <strong>Polar H10</strong> heart rate strap, and finish races in the game with the Bridge. The power we pedal moves the rider in the game, cadence and heart rate show on the HUD, and everything is saved together in a FIT file.</p>
+<h4 id="a-virtual-rider-over-102-routes">A virtual rider over 102 routes</h4>
+<p>One person cannot ride 102 routes again and again, so we built a virtual rider: an <strong>ESP32</strong> development board that acts as an FE-C or FTMS trainer over Bluetooth and keeps pedalling at the power we set. After each change, it lets us ride different routes to the finish, from flat and mountain stages to time trials and one-day races.</p>
+<h4 id="every-ride-goes-all-the-way">Every ride goes all the way</h4>
+<p>Whether it is a person or the virtual rider, every ride goes from opening the Bridge and pairing through the whole stage to saving and leaving. We then check three things:</p>
+<ol>
+<li>No errors along the way.</li>
+<li>A correct FIT file, with distance, power, heart rate and the virtual route.</li>
+<li>A clean exit of both the Bridge and the game.</li>
+</ol>
+<p>All routes are on the <a href="routes.html">Routes page</a>. If you run into a problem, you can tell us as described under <a href="report.html">Report a problem</a>.</p>
+</div></article></div><nav class="stage-pager" aria-label="Previous and next stage"><a class="prev" href="help.html"><small>← Previous · STAGE 05</small><span>Help</span></a><a class="next" href="report.html"><small>Next · STAGE 07 →</small><span>Report</span></a></nav></main><footer class="race-foot"><div class="race-foot__inner"><div class="race-foot__brand"><span class="brand__mark" aria-hidden="true"></span><div><b>GRANDTOUR<i>BRIDGE</i></b><br><span>Smart trainer integration for cycling games</span></div></div><nav class="race-foot__nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="start.html">Get started</a><a href="routes.html">Routes</a><a href="outputs.html">Your rides</a><a href="physics.html">Physics</a><a href="help.html">Help</a><a href="open-source.html">Open source</a><a href="report.html">Report</a><a href="legal.html">Legal</a></nav><p class="race-foot__note">GrandTourBridge is an independent project by runlab.lol: a free, unofficial smart trainer integration for the game Tour de France 2025. It is not connected with, endorsed by or sponsored by the game’s developer, its publisher or A.S.O. The Bridge does not connect to the internet and uploads nothing.</p></div></footer><dialog class="zoom" aria-label="Enlarged picture"><button type="button" class="zoom__close">Close ✕</button><div class="zoom__pane"><img alt=""></div></dialog><script>
+  (() => {
+    // Menu button (narrow screens): Enter/Space open it, Esc closes it and gives the focus back.
+    const button = document.getElementById('nav-toggle'), nav = document.getElementById('race-nav');
+    const set = (open) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (open) nav.style.setProperty('--room', `${innerHeight - Math.ceil(document.querySelector('.race-bar__inner .brand').getBoundingClientRect().bottom) - 28}px`);
+    };
+    button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { set(false); button.focus(); } });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    addEventListener('resize', () => { if (button.getAttribute('aria-expanded') === 'true') set(true); });
+    // Teaching pictures open larger, in their own scrolling pane.
+    const box = document.querySelector('dialog.zoom'), big = box.querySelector('img');
+    document.querySelectorAll('figure.gui:not(.app-entry) > img').forEach((img) => {
+      const open = document.createElement('button');
+      open.type = 'button'; open.className = 'zoom__open'; open.setAttribute('aria-label', `Enlarge picture: ${img.alt}`);
+      img.replaceWith(open); open.append(img);
+      const hint = document.createElement('span'); hint.className = 'zoom__hint'; hint.textContent = 'Click to enlarge'; hint.setAttribute('aria-hidden', 'true'); open.append(hint);
+      open.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; big.style.setProperty('--w', `${img.getAttribute('width')}px`); box.showModal(); });
+    });
+    box.addEventListener('click', (e) => { if (e.target !== big) box.close(); });
+  })();
+</script></body></html>
