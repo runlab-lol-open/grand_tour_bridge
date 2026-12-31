@@ -16,7 +16,7 @@ check below shows that case, and it is worth an issue.
 
 | Trainer | Connection | Bridge version | Result | Source |
 | --- | --- | --- | --- | --- |
-| ThinkRider X703 | ANT+ FE-C and FE-C over Bluetooth | 0.9.0 betas | Complete rides with sim road. See Known limits in the README for how slopes feel | Maintainers |
+| ThinkRider X703 | ANT+ FE-C and FE-C over Bluetooth | 0.9.0 betas | Complete rides with sim road. See [Known limits](guide.md#known-limits) for how slopes feel | Maintainers |
 
 Add your trainer with an issue or a pull request. "Works" means a ride from start
 to finish; say so if you tried less.

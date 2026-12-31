@@ -39,7 +39,7 @@ GrandTourBridge 是免費、非官方的玩家專案，和遊戲製作者、環�
 ### 安裝前請知道
 
 - 安裝檔**沒有程式碼簽章**，Windows 可能會警告。
-- 它會讀取和寫入執行中遊戲的記憶體，防毒軟體可能會警告。README 裡說明了它做什麼、不做什麼。
+- 它會讀取和寫入執行中遊戲的記憶體，防毒軟體可能會警告。[使用指南](docs/guide.zh-TW.md#為什麼-windows-或防毒軟體可能會警告你)裡說明了它做什麼、不做什麼。
 - **請先把遊戲準備好，再安裝。** Bridge 裝好後會自動開啟。請先自己從 Steam 進入遊戲，把 Steam 手把提醒的「未來不要為遊戲顯示此內容」打開，在遊戲裡同意授權條款，確認可以開始比賽後退出，再執行安裝程式。教學模式和用哪種手把，由你自己決定。
 - 在一台全新的電腦上，從安裝一路做到騎完一趟，我們還沒有做過。
 
@@ -138,7 +138,7 @@ To check it, run `Get-FileHash .\GrandTourBridge-Setup-0.9.0-beta.26.exe -Algori
 ### Before you install
 
 - The installer is **not code-signed**, so Windows may warn you.
-- It reads and writes the memory of the running game, so antivirus software may warn you. The README explains what it does and does not do.
+- It reads and writes the memory of the running game, so antivirus software may warn you. The [user guide](docs/guide.md#why-windows-or-your-antivirus-may-warn-you) explains what it does and does not do.
 - **Get the game ready before you install.** The Bridge opens by itself once it is installed. First start the game from Steam yourself, turn off Steam's controller notice for it, accept the licence terms in the game, make sure you can start a race, exit, and then run the installer. The tutorial and the kind of controller are your choice.
 - We have not yet gone all the way from installing to a finished ride on a clean PC.
 
