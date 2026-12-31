@@ -124,16 +124,17 @@
 <h4 id="xbox-game-bar-keeps-popping-up">Xbox Game Bar keeps popping up</h4>
 <p>Stop pressing buttons for a moment, then click the game window. You can also turn off Game Bar’s controller shortcut in Windows under Settings &gt; Gaming.</p>
 <p>The game is ready? Next, <a href="start.html#install">install the Bridge</a>. Other software the Bridge uses is listed under <a href="open-source.html#packages">third-party packages</a>.</p>
-</div></article><article class="chapter" id="install"><header class="chapter__head"><span class="chapter__km">KM 30</span><h2>How do I install it, and where does it go?</h2><p class="chapter__lede">You can uninstall our program at any time. The data from every ride you have pedalled stays on your PC, untouched.</p></header><aside class="points" aria-label="Key points"><h3>Key points</h3><ol><li>It installs into your own user folder, for example <code>C:\Users\YourName\AppData\Local\Programs\TDF Fitness Bridge</code>, and needs no administrator rights.</li><li>The installer is not code-signed yet, so Windows may show a warning. Run it only if the SHA-256 matches; if it does not, stop.</li><li>Your rides are kept separately, for example in <code>C:\Users\YourName\TDF Bridge</code>, and stay there after you uninstall.</li></ol></aside><div class="prose"><h3 id="installation-steps">Installation steps</h3>
+</div></article><article class="chapter" id="install"><header class="chapter__head"><span class="chapter__km">KM 30</span><h2>How do I install it, and where does it go?</h2><p class="chapter__lede">You can uninstall our program at any time. The data from every ride you have pedalled stays on your PC, untouched.</p></header><aside class="points" aria-label="Key points"><h3>Key points</h3><ol><li>It installs into your own user folder, for example <code>C:\Users\YourName\AppData\Local\Programs\TDF Fitness Bridge</code>, and needs no administrator rights.</li><li>The installer is not code-signed, so Windows may warn about an unknown publisher. Run it only if the SHA-256 matches; if it does not, stop.</li><li>Your rides are kept separately, for example in <code>C:\Users\YourName\TDF Bridge</code>, and stay there after you uninstall.</li></ol></aside><div class="prose"><h3 id="installation-steps">Installation steps</h3>
 <p><strong>Before you install:</strong> please make sure that <em>Tour de France 2025</em> can start a race and that you have exited the game; see <a href="start.html#first-launch">KM 20, Make sure the game works</a>. The Bridge opens by itself once it is installed.</p>
 <ol>
 <li>Download the installer <code>GrandTourBridge-Setup-0.9.0-beta.26.exe</code> from the <a href="https://github.com/runlab-lol-open/grand_tour_bridge/releases/tag/v0.9.0-beta.26">official download page</a>.</li>
 <li><a href="legal.html#check-file">Check the file’s SHA-256</a>: <code class="hash">3b49e8df06d2a22569daa59a21a2505382641ad735d45880dbff432c335eef95</code>. <strong>If it differs from the one we publish, or you cannot find a published checksum, stop there</strong> and do not run the file.</li>
-<li>Run it only once the SHA-256 matches. Because the installer is <strong>not code-signed yet</strong>, Windows may show a warning; see <a href="start.html#install-problems">Installation problems</a>.</li>
+<li>Run it only once the SHA-256 matches. Because the installer is <strong>not code-signed</strong>, Windows may warn about an unknown publisher; see <a href="start.html#smartscreen">Installation problems</a>.</li>
 <li>The installer:
 <ul>
 <li>installs for your current Windows user only, with no location to choose;</li>
 <li>needs no reboot and no administrator rights;</li>
+<li>already contains the Python and Microsoft runtime files it needs, so there is nothing else to install;</li>
 <li>adds a Start menu entry and a desktop shortcut (unless you untick it).</li>
 </ul>
 </li>
@@ -171,8 +172,10 @@
 <h3 id="install-problems">Installation problems</h3>
 <h4 id="where-should-i-install-it">Where should I install it?</h4>
 <p>There is nothing to choose. The installer uses your own user folder, for the current Windows user only, and needs no reboot. Examples of the location are in the <a href="start.html#install">installation steps</a> above. Open the program from the Start menu or the desktop shortcut.</p>
-<h4 id="windows-says-windows-protected-your-pc">Windows says “Windows protected your PC”</h4>
-<p>The installer is not code-signed yet, so Windows does not recognise the publisher. First go back and <a href="legal.html#check-file">check the SHA-256</a>:</p>
+<h4 id="smartscreen">Windows says “Windows protected your PC”</h4>
+<p>The installer is not code-signed, so Windows shows the publisher as unknown. We do not buy a signing certificate. Instead, we tell you <a href="legal.html#what-we-did">what we did for the installer</a>: we had it scanned on VirusTotal, where 67 of 68 engines found nothing (<a href="https://www.virustotal.com/gui/file/3b49e8df06d2a22569daa59a21a2505382641ad735d45880dbff432c335eef95">see the report</a>), we publish its checksum, and we say what the program does.</p>
+<figure class="gui gui--narrow"><img src="../assets/gui/smartscreen.jpg" width="794" height="740" loading="lazy" alt="The Windows notice in Chinese: the app is GrandTourBridge-Setup-0.9.0-beta.26.exe, the publisher is unknown, with the buttons Run anyway and Do not run"><figcaption>The notice after you click “More info”. The picture shows Windows in Chinese: the left button is “Run anyway”. First check that the file name is right.</figcaption></figure>
+<p>First <a href="legal.html#check-file">check the SHA-256</a>:</p>
 <ul>
 <li><strong>It matches</strong>: this is the file we published. To continue, click “More info”, then “Run anyway”.</li>
 <li><strong>It does not match, or there is no checksum to compare</strong>: stop here, delete the file, and download it again from the official download page.</li>

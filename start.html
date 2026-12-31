@@ -124,16 +124,17 @@
 <h4 id="xbox-game-bar-一直跳出來">Xbox Game Bar 一直跳出來</h4>
 <p>先停止按任何按鍵一下，再點一下遊戲視窗。也可以在 Windows「設定 &gt; 遊戲」關掉 Game Bar 的手把快捷鍵。</p>
 <p>遊戲準備好了，接著<a href="start.html#install">安裝 Bridge</a>。Bridge 使用的其他軟體列在<a href="open-source.html#packages">第三方套件</a>。</p>
-</div></article><article class="chapter" id="install"><header class="chapter__head"><span class="chapter__km">KM 30</span><h2>要怎麼安裝？裝在哪裡？</h2><p class="chapter__lede">你可以隨時解除安裝我們的程式。你每一次踩踏鍛鍊的活動資料，都會繼續保存在你的電腦，不受任何影響。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>自動裝在你自己的使用者資料夾，例如 <code>C:\Users\你的使用者名稱\AppData\Local\Programs\TDF Fitness Bridge</code>，不需要系統管理員權限。</li><li>安裝程式還沒有程式碼簽章，Windows 可能跳出警告。SHA-256 核對一致才執行，不一致就停下來。</li><li>騎乘紀錄另外存放，例如 <code>C:\Users\你的使用者名稱\TDF Bridge</code>，解除安裝也會保留。</li></ol></aside><div class="prose"><h3 id="安裝步驟">安裝步驟</h3>
+</div></article><article class="chapter" id="install"><header class="chapter__head"><span class="chapter__km">KM 30</span><h2>要怎麼安裝？裝在哪裡？</h2><p class="chapter__lede">你可以隨時解除安裝我們的程式。你每一次踩踏鍛鍊的活動資料，都會繼續保存在你的電腦，不受任何影響。</p></header><aside class="points" aria-label="重點"><h3>重點</h3><ol><li>自動裝在你自己的使用者資料夾，例如 <code>C:\Users\你的使用者名稱\AppData\Local\Programs\TDF Fitness Bridge</code>，不需要系統管理員權限。</li><li>安裝程式沒有程式碼簽章，Windows 可能跳出「不明的發行者」提醒。SHA-256 核對一致才執行，不一致就停下來。</li><li>騎乘紀錄另外存放，例如 <code>C:\Users\你的使用者名稱\TDF Bridge</code>，解除安裝也會保留。</li></ol></aside><div class="prose"><h3 id="安裝步驟">安裝步驟</h3>
 <p><strong>安裝之前：</strong> 請先確認《環法自行車賽 2025》可以正常開始比賽，並且已經退出遊戲，做法見 <a href="start.html#first-launch">KM 20 先確認遊戲可以玩</a>。因為 Bridge 裝好後會自動開啟。</p>
 <ol>
 <li>從<a href="https://github.com/runlab-lol-open/grand_tour_bridge/releases/tag/v0.9.0-beta.26">官方下載頁</a>下載安裝程式 <code>GrandTourBridge-Setup-0.9.0-beta.26.exe</code>。</li>
 <li><a href="legal.html#check-file">核對檔案的 SHA-256</a>：<code class="hash">3b49e8df06d2a22569daa59a21a2505382641ad735d45880dbff432c335eef95</code>。<strong>和我們公布的不一樣，或找不到公布的檢查碼，就先停下來</strong>，不要執行這個檔案。</li>
-<li>核對一致後再執行。因為安裝程式<strong>還沒有程式碼簽章</strong>，Windows 可能顯示警告，見<a href="start.html#install-problems">安裝時遇到問題</a>。</li>
+<li>核對一致後再執行。因為安裝程式<strong>沒有程式碼簽章</strong>，Windows 可能顯示「不明的發行者」提醒，見<a href="start.html#smartscreen">安裝時遇到問題</a>。</li>
 <li>安裝程式會：
 <ul>
 <li>只為你目前的 Windows 使用者安裝，不用選位置；</li>
 <li>不需要重新開機，也不需要系統管理員權限；</li>
+<li>已經包含需要的 Python 和 Microsoft 執行檔，不用另外安裝；</li>
 <li>建立開始功能表項目，以及桌面捷徑（除非你取消勾選）。</li>
 </ul>
 </li>
@@ -171,8 +172,10 @@
 <h3 id="install-problems">安裝時遇到問題</h3>
 <h4 id="要安裝到哪裡">要安裝到哪裡？</h4>
 <p>不用選。安裝程式會自動裝到你自己的使用者資料夾，只給目前登入的 Windows 使用者，不需要重新開機。實際位置的例子在上面的<a href="start.html#install">安裝步驟</a>。平常從開始功能表或桌面捷徑開啟即可。</p>
-<h4 id="windows-跳出windows-已保護您的電腦">Windows 跳出「Windows 已保護您的電腦」</h4>
-<p>因為安裝程式還沒有程式碼簽章，Windows 認不出發布者。先回頭<a href="legal.html#check-file">核對 SHA-256</a>：</p>
+<h4 id="smartscreen">Windows 跳出「Windows 已保護您的電腦」</h4>
+<p>安裝程式沒有程式碼簽章，所以 Windows 會把發行者寫成「不明的發行者」。我們不購買簽章憑證，而是把<a href="legal.html#what-we-did">為安裝檔做了哪些事</a>直接告訴你：用 VirusTotal 掃過毒，68 家引擎中有 67 家沒有發現問題（<a href="https://www.virustotal.com/gui/file/3b49e8df06d2a22569daa59a21a2505382641ad735d45880dbff432c335eef95">看報告</a>），也公布檢查碼、寫明程式會做什麼。</p>
+<figure class="gui gui--narrow"><img src="assets/gui/smartscreen.jpg" width="794" height="740" loading="lazy" alt="Windows 已保護您的電腦：應用程式是 GrandTourBridge-Setup-0.9.0-beta.26.exe，發行者是不明的發行者，下方有仍要執行和不要執行按鈕"><figcaption>按下「其他資訊」之後的畫面。先看應用程式的檔名對不對。</figcaption></figure>
+<p>先<a href="legal.html#check-file">核對 SHA-256</a>：</p>
 <ul>
 <li><strong>一致</strong>：這就是我們發布的檔案。要繼續的話，按「其他資訊」，再按「仍要執行」。</li>
 <li><strong>不一致，或沒有可以核對的檢查碼</strong>：停在這裡，刪掉檔案，重新從官方下載頁下載。</li>

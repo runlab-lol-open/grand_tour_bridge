@@ -13,8 +13,15 @@
 <p>This is simply something made out of love for the Tour, to share a hobby. <strong>I have no interest at all in your privacy or your system.</strong> GrandTourBridge will never connect to your computer, and there is absolutely no malware in it.</p>
 <p>I am sure many people feel the same: they would rather pedal with their feet than with their hands.</p>
 </div>
+<h3 id="what-we-did">What we did for the installer</h3>
+<p>The installer is not code-signed, and we do not buy a signing certificate, so Windows shows an unknown publisher. This is what we did, and you can check all of it yourself:</p>
+<ul>
+<li><strong>We had it scanned.</strong> On 31 December 2026, 67 of 68 engines on VirusTotal found nothing and 1 (SecureAge) flagged it. Anyone can read the <a href="https://www.virustotal.com/gui/file/3b49e8df06d2a22569daa59a21a2505382641ad735d45880dbff432c335eef95">full report</a>; <a href="#virus-scan">how to read it</a> is explained below.</li>
+<li><strong>We publish its checksum.</strong> You can <a href="#check-file">check the SHA-256</a> to make sure you have the same file that we published and had scanned.</li>
+<li><strong>We say what the program does.</strong> It reads and writes the memory of the running game and loads two helper libraries into it. It does not change the game’s files and uploads nothing. The <a href="https://github.com/runlab-lol-open/grand_tour_bridge/blob/main/README.md#what-the-bridge-does-that-security-software-may-not-like">full list</a> is in our guide on GitHub.</li>
+</ul>
 <h3 id="why-an-antivirus-may-show-a-warning">Why an antivirus may show a warning</h3>
-<p>The installer is not code-signed yet. The Bridge also needs to read and write the memory of the running game, loads two helper libraries into it, and may create a virtual controller. These changes exist only in memory and never touch the game’s files. Security software sometimes flags this kind of behaviour.</p>
+<p>The installer is not code-signed. The Bridge also needs to read and write the memory of the running game, loads two helper libraries into it, and may create a virtual controller. These changes exist only in memory and never touch the game’s files. Security software sometimes flags this kind of behaviour.</p>
 <h3 id="virus-scan">Antivirus scan report</h3>
 <p>VirusTotal checks one file with many antivirus engines, and anyone can read the report.</p>
 <table>
