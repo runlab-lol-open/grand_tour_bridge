@@ -140,8 +140,8 @@ follow that software's own instructions.
    the [Releases page](https://github.com/runlab-lol-open/grand_tour_bridge/releases).
 2. Check that the file is the one we published (optional, but we recommend
    it; see [How to check your download](#how-to-check-your-download)).
-3. Run it. Because the installer is **not code-signed** yet, Windows
-   SmartScreen may show "Windows protected your PC". Click **More info**, check
+3. Run it. Because the installer is **not code-signed**, Windows
+   SmartScreen may show "Windows protected your PC" with an unknown publisher. Click **More info**, check
    that the file name is right, then **Run anyway**. We explain why
    [below](#why-windows-or-your-antivirus-may-warn-you).
 4. The installer:
@@ -395,18 +395,20 @@ We would rather explain this in full than ask you to "just trust us".
 including Microsoft, found nothing. One, SecureAge, flags the file as "Malicious" without naming a virus.
 Reports change as engines are updated, and a scan is not an absolute guarantee of safety. When you open it, first check that the SHA-256 on the page matches the file you downloaded.
 
-### The program is not code-signed (yet)
+### The program is not code-signed
 
 A code signature tells Windows who published a program. Without it, Windows
-SmartScreen shows "Windows protected your PC" for new downloads, and some
+SmartScreen may show "Windows protected your PC" and an unknown publisher, and some
 antivirus programs are stricter with unsigned files.
 
-**Why ours is not signed:**
-signing needs a code-signing certificate, which is bought from a certificate
-authority every year and tied to a verified identity. We have not bought one
-yet. The installer is already prepared for signing, so once we have a
-certificate, future versions will be signed. Until then, please verify your
-download as described below.
+We do not buy a signing certificate. Instead, we tell you exactly what we did, and
+you can check all of it yourself:
+
+- **We had the installer scanned** on VirusTotal. The result and the link to the
+  report are [above](#antivirus-scan-report).
+- **We publish its SHA-256**, so you can [make sure](#how-to-check-your-download)
+  you have the same file that we published and had scanned.
+- **We say what the program does**, in the list below.
 
 ### What the Bridge does that security software may not like
 
