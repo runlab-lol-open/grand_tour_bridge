@@ -509,6 +509,7 @@ Windows 使用者和電腦名稱、資料夾路徑、裝置名稱和位址、Ste
 
 ## 授權與第三方軟體
 
+- **使用 Bridge**：請見[使用條款](TERMS.md)。
 - **這個 repo 的內容**（文件、issue 表單和 `tools/`）：Apache License 2.0，見 [LICENSE](LICENSE)。
   不包含安裝檔、閉源核心和遊戲。
 - **程式的開放部分**（面板、訓練台連線、騎乘紀錄）：程式碼之後會以 Apache License 2.0 公開。

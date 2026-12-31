@@ -644,6 +644,7 @@ Uninstall. This removes the program folder only. It keeps:
 
 ## Licence and third-party software
 
+- **Using the Bridge**: see the [terms of use](TERMS.md).
 - **This repository** (documents, issue forms and `tools/`): Apache License 2.0,
   see [LICENSE](LICENSE). It does not cover the installer, the closed core or the game.
 - **Open parts of the program** (panel, trainer connections, recording): their
