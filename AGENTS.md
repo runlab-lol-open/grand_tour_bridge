@@ -10,8 +10,8 @@ requests may be written in English or Traditional Chinese.
 ## What this project is
 
 The Bridge is a free, unofficial Windows program that connects an indoor trainer
-to the PC game *Tour de France 2025* (Steam, offline only). `README.md`
-(`README.zh-TW.md` in Chinese) is the user guide.
+to the PC game *Tour de France 2025* (Steam, offline only). `docs/guide.md`
+(`docs/guide.zh-TW.md` in Chinese) is the user guide.
 
 What is and is not here:
 
@@ -41,7 +41,7 @@ The program folder is `%LOCALAPPDATA%\Programs\TDF Fitness Bridge`.
 
 1. Ask for the Bridge version, Windows version, trainer model and connection
    (Bluetooth or ANT+), and what they saw. Ask only for what is missing.
-2. Read "Known limits" and "Troubleshooting" in the README.
+2. Read "Known limits" and "Troubleshooting" in `docs/guide.md`.
 3. Ask them to press **REPORT A PROBLEM** in the panel, then **COPY TEXT**, and
    paste it to you. The line `Problem: CODE - title` gives the direction:
 
