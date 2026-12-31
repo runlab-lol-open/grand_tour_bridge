@@ -1,0 +1,65 @@
+name: Trainer compatibility / 訓練台相容性
+description: Tell us that a trainer or power meter works, or does not. / 告訴我們某台訓練台或功率計能不能用。
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Please leave out names, Bluetooth addresses and serial numbers.
+        這個 issue 是公開的。請不要寫出姓名、藍牙位址和序號。
+  - type: input
+    id: trainer
+    attributes:
+      label: Trainer or power meter / 訓練台或功率計
+      description: Maker, model, and firmware if you know it. / 廠牌、型號，知道的話加上韌體版本。
+    validations: {required: true}
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection / 連線方式
+      options:
+        - Bluetooth
+        - ANT+
+        - Both tried / 兩種都試過
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Bridge version / Bridge 版本
+      placeholder: 0.9.0-beta.26
+    validations: {required: true}
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result / 結果
+      options:
+        - A complete ride works, with sim road / 可以完整騎完，sim road 正常
+        - Power works, sim road does not / 有功率，但 sim road 沒有作用
+        - Connects, then drops or behaves wrongly / 連得上，但會斷線或不正常
+        - Found, but does not connect / 找得到，但連不上
+        - Not found / 找不到
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did and saw / 您做了什麼、看到什麼
+      description: How long you rode, how climbs felt, and whether other apps work with it. / 騎了多久、爬坡的感覺，以及其他 app 能不能用。
+    validations: {required: true}
+  - type: textarea
+    id: probe
+    attributes:
+      label: Bluetooth check result (optional) / 藍牙檢查結果（選填）
+      description: The file written by tools/trainer_probe.py read. See docs/trainer-compatibility.md. / tools/trainer_probe.py read 寫出的檔案，做法見 docs/trainer-compatibility.md。
+      render: text
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem report (optional) / 問題報告（選填）
+      description: REPORT A PROBLEM, then COPY TEXT. Read it before you paste it. / 按 REPORT A PROBLEM，再按 COPY TEXT。貼上前請先看過。
+  - type: dropdown
+    id: test
+    attributes:
+      label: Could you try a test version later? / 之後願意試測試版嗎？
+      options:
+        - "Yes / 願意"
+        - "No / 不方便"

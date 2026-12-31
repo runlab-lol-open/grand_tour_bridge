@@ -1,0 +1,49 @@
+name: Problem report / 問題回報
+description: Something did not work as expected. / 有地方不如預期。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please do not paste passwords, account names or personal paths.
+        謝謝您。請不要貼上密碼、帳號名稱或含個人名稱的路徑。
+  - type: input
+    id: version
+    attributes:
+      label: Bridge version / Bridge 版本
+      description: Shown in the panel. / 面板上有顯示。
+      placeholder: 0.9.0-beta.26
+    validations: {required: true}
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / Windows 版本
+      placeholder: Windows 11 23H2
+    validations: {required: true}
+  - type: input
+    id: trainer
+    attributes:
+      label: Trainer or power meter, and how it connects / 訓練台或功率計與連線方式
+      placeholder: "Brand model, FE-C over Bluetooth, FTMS, ANT+ or power meter"
+    validations: {required: true}
+  - type: input
+    id: stage
+    attributes:
+      label: Stage / 賽段
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did, expected and saw / 您做了什麼、預期什麼、看到什麼
+    validations: {required: true}
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem report / 問題報告
+      description: |
+        If the panel offers "REPORT A PROBLEM", create the report and read it, then paste the text (COPY TEXT) or attach the saved file here.
+        若面板有「REPORT A PROBLEM」，請產生報告、看過內容，再貼上文字（COPY TEXT）或附上存好的檔案。
+  - type: input
+    id: antivirus
+    attributes:
+      label: Antivirus warning (if any) / 防毒警告（如有）
+      placeholder: "Product name and exact message / 產品名稱與完整訊息"

@@ -1,0 +1,10 @@
+name: Question or idea / 提問或建議
+description: Anything that is not a problem report. / 不是問題回報的其他內容。
+labels: [question]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Your question or idea / 您的問題或想法
+      description: This issue is public. Please leave out personal data. / 這個 issue 是公開的，請不要寫出個人資料。
+    validations: {required: true}
